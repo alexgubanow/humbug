@@ -35,19 +35,23 @@ A closed Altoids tin that works as a headphone amp, a guitar practice amp and a 
 ## 3. Enclosure
 
 - Base, outside, measured: 93.5 x 58.5 x 20.6 mm [D]
-- Inside: about 92.5 x 57.5 mm, 19 to 20 mm deep [E]
-- Corner radius and rolled rim: **not measured** [O]
+- Height with the lid closed 21 mm; lid edge to bottom 13.26 mm, measured [D]
+- Flat width, measured: short walls 34 mm, long walls 69 mm. Both give a 12.25 mm outside corner radius [D]
+- Opening through the rim 90.30 x 55.60 mm; depth from the floor to the underside of the rim 19 mm; rim 1.7 mm, measured [D]
 - Lid: plain, no window, bonded to ground with a spring contact or conductive tape [D]
-- **Left short wall:** USB-C, encoder with RGB light [D]
-- **Right short wall:** 6.35 mm guitar jack, 3.5 mm headphone jack, analog level pot [D]
+- **Left short wall:** USB-C only, centred [D]
+- **Right short wall:** 6.35 mm guitar jack and 3.5 mm headphone jack, centred and evenly spaced: holes 9.75 mm either side of the middle, both 7.5 mm above the bottom [D]
+- **Inside, on the board:** encoder with RGB light and level pot, both vertical, with real knobs. Open the lid to adjust; they are rarely changed [D]
 - A 6.35 mm jack was tested in the tin and fits. Its part number is not recorded [O]
 
-The corners reduce the usable flat wall to `58.5 - 2 x radius`. With a 13 mm radius [E] only 32.5 mm is flat, while the three right-wall parts need roughly 32 to 35 mm [E]. **This is the main mechanical risk.**
+A placement study found that everything **fits with changes**: see `docs/feasibility.md`, with parts in `docs/parts-fit.md`. Width and depth are fine. The tight spot is height: nuts must stay below the lid edge at 13.26 mm, and the 6.35 mm jack nut clears it by only 0.26 mm. **This is the main mechanical risk.**
 
 Mechanical rules:
 
 - Bolt the 6.35 mm jack to the tin wall with its own nut. Do not let solder joints take cable force
-- Soft-mount the Nutube on foam with thin flexible wires, because it picks up vibration
+- The Nutube lies across the middle of the tin and floats above the board on soft end supports, because it picks up vibration. It connects by thin flexible wires, never directly to the board [D]
+- Use the space below the tube for its own buffers and small parts [D]
+- The two knobs stand on either side of the tube, on one line [D]
 - Insulate the board from the tin floor
 
 ## 4. Signal flow [D]
@@ -65,6 +69,7 @@ USB <-> CH32V305 <-> CS4272 DAC +                    |            ^
 
 - **Encoder:** USB playback level, synced with the host volume. Push for mode. RGB shows mode and state
 - **Pot:** level of the analog path, works without a USB host. Needs two gangs for stereo
+- Both knobs are inside the tin. The light is only visible with the lid open. No flat thumbwheels
 - No display, no battery, no aux input, no line out
 - LED states: slow breathing = no host, slow blink = muted, red flash = clipping
 - Drive the LEDs with DC or PWM well above 20 kHz
@@ -171,16 +176,16 @@ Pins [S7]: 1-2 F1, 4 G1, 7 A1, 8 GND, 9 F2, 10 A2, 14 G2, 16-17 F3. The others h
 - One 4-layer board, parts on both sides, 0402 passives
 - Digital at the left end near USB-C, analog along the rest, headphone return kept away from the guitar input and the Nutube
 - One solid ground plane with careful placement is the starting point. Do not split it without a reason
-- The Nutube can sit above low parts. Stack: board 1.6 + parts 1.6 + foam 2 + tube 5.6 = about 11 mm [E]. Check noise pickup if it sits above the digital part
+- The Nutube floats 5 mm above the board, with only analog parts on the top side below it. Its top is 10.6 mm above the board, which leaves 6 mm to the lid [E]
 
 Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, out of about 4,300 mm2 per side before corners and wall parts [E].
 
 ## 12. Open questions, most important first
 
-1. Do the three right-wall parts fit the flat width and height?
-2. Corner radius, rim clearance and exact inside size
+1. Does the lid close over the real 6.35 mm jack and its nut? Only 0.26 mm on paper
+2. Can the board be tilted in past the rim, and does a USB-C plug latch fully?
 3. Which 6.35 mm jack was tested?
-4. RGB encoder that fits the wall height
+4. Tube support: which material and shape? Confirm stock of the Bourns PEL12T-4216F-S1024 and PTV112-4415A-A103
 5. Clean 5 V supply for the codec
 6. USB high-speed crystal frequency
 7. UAC2 in both directions on the 32 KB CH32V305RBT6, then on an iPhone

@@ -1,6 +1,10 @@
 {
   "version": 1,
-  "phase": "part_grounding",
+  "phase": "board_setup",
   "imported_schematic": false,
-  "overrides": []
+  "overrides": [],
+  "draft": {
+    "user_said": "This is a placement study, not a finished PCB. No full schematic and no routing.",
+    "at_unix_ms": 1798404485165
+  }
 }

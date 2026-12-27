@@ -1,0 +1,74 @@
+(footprint "Fit_Block_4p5x4p5"
+	(version 20260206)
+	(generator "fitstudy")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Reserved area for small passives, 1.2 mm high")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "3b6afa99-ff09-42ec-a677-d4383c8c729a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "Fit_Block_4p5x4p5"
+		(at 0 1.3 0)
+		(layer "F.Fab")
+		(uuid "d9978397-f082-4211-acf5-205e03478781")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(fp_rect
+		(start -2.25 -2.25)
+		(end 2.25 2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "b7b39671-22f7-4978-8aa8-f17c1d7e1473")
+	)
+	(fp_rect
+		(start -2.25 -2.25)
+		(end 2.25 2.25)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "8fcafc4d-9421-4d7d-b2ad-b9fc146e1408")
+	)
+	(fp_rect
+		(start -2 -2)
+		(end 2 2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "77ff1d61-a7d1-446d-ab89-eba06870779a")
+	)
+	(model "${KIPRJMOD}/3dshapes/Fit_Block_4p5x4p5.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
