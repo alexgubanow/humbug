@@ -34,13 +34,14 @@ Standard Altoids tin. The base measures 93.5 x 58.5 x 20.6 mm outside. The lid s
 - **Left short wall:** USB-C, encoder with RGB light (USB volume and mode)
 - **Right short wall:** 6.35 mm guitar jack, 3.5 mm headphone jack, analog level pot
 
-## To prove before the PCB
+## Open questions
 
-- High-speed isochronous USB with feedback, both directions at 192 kHz, on the CH32V305
-- I2S on the CH32V305: 24-bit slave mode at 192 kHz, and whether duplex needs two I2S ports
-- LQFP-64 pinout: USB high-speed and the I2S pins without conflicts
-- An RGB encoder that fits the wall height
+The full design, sources and open questions are in [docs/design.md](docs/design.md). The main ones:
+
+- Do the guitar jack, headphone jack and pot fit on one short wall?
 - Tin corner radius and rim clearance
+- USB Audio Class 2.0 in both directions at 192 kHz on the 32 KB CH32V305RBT6
+- A clean 5 V supply for the codec from USB power
 
 ## Layout
 
