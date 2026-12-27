@@ -1,0 +1,25 @@
+# KiCad
+*.kicad_prl
+fp-info-cache
+*-backups/
+~*.lck
+_autosave-*
+\#auto_saved_files\#
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.bak
+
+# Firmware
+build/
+target/
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
