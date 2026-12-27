@@ -1,6 +1,6 @@
 # Parts for the fit study
 
-Status, 2026-12-27: both short walls pass on paper. Board parts below are **candidates that prove the space**, not decisions. The result is in `docs/feasibility.md`.
+Status, 2026-12-28. Board parts below are **candidates that prove the space**, not decisions. The result is in `docs/feasibility.md`.
 
 Marks: **[M]** measured by Alex, **[S]** read from a datasheet, **[E]** estimate or assumption, **[O]** open. All sizes in mm.
 
@@ -24,32 +24,13 @@ Marks: **[M]** measured by Alex, **[S]** read from a datasheet, **[E]** estimate
 
 | Part | MPN | Width x height x depth | Thread, nut | Source |
 |---|---|---|---|---|
-| 6.35 mm jack, mono | Lumberg KLBM 3 | 14.75 x 14.5 body, 30.5 long overall; side lugs stick out further and must be bent back | M9 x 0.75; nut size not on the drawing | [S1] |
-| 3.5 mm jack, stereo | Same Sky SJ1-3533 | 8.0 x 12.5 x 14.0, axis 7.0 above the pin side, 3.2 / 4.8 from the sides | M6 x 0.5 | [S2] |
-| 3.5 mm jack, low version | Same Sky SJ1-3513 | 11.5 x 6.0 x 13.9 | M6 x 0.5, 8.0 dia nut | [S3] |
-| Dual pot, 10k 15A | Alps RK09712200MC | 9.5 x 11.35 x 9.55, axis 6.5 above the pin side, 15 shaft | M7 x 0.75, 11 hex, 12 washer | [S4], [S5] |
-| RGB encoder with push | Bourns PEL12T, bushing version (G or T) | 12.4 body, 14.0 over the side lugs, x 13.2 high | M9 x 0.75 [S7]; nut size not found | [S6] |
+| 6.35 mm jack, stereo, 2x, **stand-in** | HOOYA PJ-603, LCSC C309272 | 14 x 12.7 body, 25 deep behind the wall, axis 6.5 from the pin side and 6.2 from the other | M12, 14 hex nut, 2.5 thick | [S1] |
 | USB-C | GCT USB4105-GF-A | 8.94 x 3.31 | none | [S8], [S9] |
 
-- The KLBM 3 is **not** the jack that was tested in the tin. That part number is still unknown [O]
-- The Alps M9 nut is 11 hex, 2 thick, with a 14 washer [S5]
-- The PEL12T has rear-exit pins, so it needs wires or a small upright board
-- LCSC and TME numbers are not collected yet
-
-## Controls inside the tin, current choice
-
-Heights are above the board. 16.6 is available up to the lid.
-
-| Part | MPN | Body | Total height | Source |
-|---|---|---|---|---|
-| RGB encoder with push | Bourns PEL12T-4216F-S1024, no bushing | 12.4 x 13.2, 14.0 over the lugs | 16.0, body 7.0 | [S6] |
-| Dual pot, 10k audio | Bourns PTV112-4415A-A103, no bushing | 13.0 x 15.5, pins 11.0 from the shaft | 15.0, body about 7.1 | [S19] |
-
-- The part numbers follow the makers' ordering codes. Stock is not confirmed [O]
-- Fallback for the pot: PTV112-4420A-A103, 20 high, with 5 cut off its plastic shaft
-- Rejected: Bourns PEC11R, 15 mm shaft but 21.5 high in total; Alps RK09L, 25 high; Alps RK09K12C, being discontinued according to RS
-
-The RK09712200MC pot, the panel-mounted PEL12T and their rows in the wall check below belong to the earlier layout.
+- The PJ-603 is stereo and has one switch contact, which the headphone jack needs for plug detection
+- Its 16.8 washer does not fit under the lid. Leave it out
+- The 6.35 mm jack that was tested in the tin has no recorded part number [O]
+- LCSC and TME numbers are not collected yet for the other parts
 
 ## Board parts, candidates
 
@@ -70,47 +51,21 @@ The RK09712200MC pot, the panel-mounted PEL12T and their rows in the wall check 
 - The TMUX1136 runs from 5.5 V at most, so the signals it switches must stay inside that range [O]
 - TME numbers, and LCSC numbers other than the CH32V305, are not collected yet
 
-## Holes in the tin, current layout
+## Holes in the tin
 
 Measured from the middle of the short wall and from the outside bottom.
 
-| Wall | Part | Position | Height | Thread | Nut top to lid edge |
+| Wall | Part | Position | Height | Hole | Nut top to lid edge |
 |---|---|---|---|---|---|
-| Right | 6.35 mm jack | 9.75 towards the back | 7.5 | M9 | 0.26 |
-| Right | 3.5 mm jack | 9.75 towards the front | 7.5 | M6 | 1.76 |
-| Left | USB-C | 0 | about 5.8 | none | no nut |
+| Right | Guitar jack | 9.75 towards the back | 7.5 | 12 | -1.24, grind the lid |
+| Right | Headphone jack | 9.75 towards the front | 7.5 | 12 | -1.24, grind the lid |
+| Left | USB-C | 0 | about 5.8 | not set | no nut |
 
-Back and front are the top and bottom edges of the board in KiCad.
-
-## Wall check, earlier layout with the controls in the walls
-
-Hole positions are measured from the middle of the short wall, along the wall. Heights are from the outside bottom of the tin. The mechanical envelopes were placed in `hardware/ampermint.kicad_pcb`.
-
-| Wall | Part | Hole centre | Axis height | Top of nut | Clearance to the lid edge, 13.26 |
-|---|---|---|---|---|---|
-| Right | KLBM 3, 11 hex nut, flat side up, no outside washer | -10.63 | 7.50 | 13.00 | **0.26** |
-| Right | SJ1-3533, pins up, 8 dia nut | 1.88 | 5.75 | 9.75 | 3.51 |
-| Right | RK097, pins up, 11 hex nut, corner up | 13.25 | 6.00 | 12.35 | 0.91 |
-| Left | PEL12T, 11 hex nut [E], flat side up | 7.50 | 7.15 | 12.65 | 0.61 |
-| Left | USB4105 | -9.00 | about 5.8 | no nut | no conflict |
-
-- Right wall: the bodies span 36, so each outer body runs 1 into the corner curve, where the wall is 0.04 back. Gaps between bodies are 1.93 and 1.83
-- Right wall hole spacing: 12.5 (jack to jack) and 11.38 (3.5 mm jack to pot). This just clears plug bodies of 15 and 10 and a knob of up to 12 [E]
-- Left wall: 5.0 between the USB-C shell and the encoder lugs
-- With a 12 hex nut [E], the KLBM 3 nut would hit the lid by 0.24
-- A 14 washer outside the wall does not fit under the lid
-- The jack and encoder axes are taken as centred in the body [E]. The bend between wall and floor is ignored [O]
-- Tallest body: KLBM 3, top at 14.75. The rim starts at 19.25
+Back and front are the top and bottom edges of the board in KiCad. Do not drill for the jacks until the part is chosen.
 
 ## Sources
 
-- S1: Lumberg KLBM 3, 05/2023, page 2, https://assets.rs-online.com/v1688726170/Datasheets/11b54dbd36f46ece912d207cb9233a9a.pdf
-- S2: Same Sky SJ1-353X, page 2, https://www.sameskydevices.com/product/resource/sj1-353x.pdf
-- S3: Same Sky SJ1-351X, page 2, https://www.sameskydevices.com/product/resource/sj1-351x.pdf
-- S4: Alps RK097, catalogue pages 350 and 353, https://static.chipdip.ru/lib/177/DOC028177489.pdf
-- S5: Alps nuts and washers, catalogue page 54, https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2105241736_ALPSALPINE-RK09L1120036_C2830189.pdf
-- S6: Bourns PEL12T, page 2, https://bourns.com/docs/product-datasheets/pel12t.pdf
-- S7: Bourns PEL12T, older issue, search extract only, https://www.farnell.com/datasheets/2053586.pdf
+- S1: HOOYA PJ-603 datasheet, PDF page 4, https://www.lcsc.com/datasheet/C309272.pdf
 - S8: GCT USB4105 drawing, width, search extract only, https://www.farnell.com/cad/3307614.pdf
 - S9: Mouser USB4105 page, 3.31 profile, https://www.mouser.co.il/new/gct/gct-usb4105-usb2-connector
 - S10: https://www.lcsc.com/product-detail/C5187529.html
@@ -122,6 +77,5 @@ Hole positions are measured from the middle of the short wall, along the wall. H
 - S16: height from https://www.arrow.com/en/products/tpa6132a2rtet/texas-instruments.html
 - S17: package https://www.ti.com/product/OPA1678, height https://www.radiolocman.com/datasheet/data.html?di=305487
 - S18: https://edgeworker.ti.com/lit/gpn/tmux1136
-- S19: Bourns PTV/PTT series, page 3, https://www.bourns.com/pdfs/PTVPTT.pdf
 
 S10 to S18 were read as web pages or search extracts, not as full datasheets. Check the package drawings before the real layout.

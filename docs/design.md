@@ -21,16 +21,17 @@ A closed Altoids tin that works as a headphone amp, a guitar practice amp and a 
 
 ## 2. Modes [D]
 
-| | Hi-Fi | Guitar clean | Guitar drive |
-|---|---|---|---|
-| Source | USB playback, stereo | Guitar, mono | Guitar, mono |
-| Nutube | One triode per channel | Both triodes in series | Both in series, more gain |
-| USB playback | Through the tube | Mixed in clean after the tube | Mixed in clean after the tube |
-| USB recording | None | Guitar after the tube | Guitar after the tube |
-| Encoder light | White / cyan | Green | Amber |
+| | Hi-Fi | Guitar |
+|---|---|---|
+| Selected by | Guitar jack empty | Guitar cable plugged in |
+| Source | USB playback, stereo | Guitar, mono |
+| Nutube | One triode per channel | One triode per channel, guitar feeds both. Proposed [O] |
+| USB playback | Through the tube | Mixed in clean after the tube |
+| USB recording | None | Guitar after the tube |
 
-- Drive amount is an internal trimmer, set once
-- Analog switches need pull resistors so the box starts in a working mode before firmware runs
+- A jumper forces Hi-Fi with the guitar still plugged in. No jumper means automatic [D]
+- Drive is not in this box. It moves to a separate drive box, see section 5a [D]
+- Mode selection must work before firmware runs: use the jack contact, the jumper and pull resistors
 
 ## 3. Enclosure
 
@@ -40,25 +41,26 @@ A closed Altoids tin that works as a headphone amp, a guitar practice amp and a 
 - Opening through the rim 90.30 x 55.60 mm; depth from the floor to the underside of the rim 19 mm; rim 1.7 mm, measured [D]
 - Lid: plain, no window, bonded to ground with a spring contact or conductive tape [D]
 - **Left short wall:** USB-C only, centred [D]
-- **Right short wall:** 6.35 mm guitar jack and 3.5 mm headphone jack, centred and evenly spaced: holes 9.75 mm either side of the middle, both 7.5 mm above the bottom [D]
-- **Inside, on the board:** encoder with RGB light and level pot, both vertical, with real knobs. Open the lid to adjust; they are rarely changed [D]
+- **Right short wall:** two 6.35 mm jacks, guitar and headphones, both with plug detection [D]. Holes 9.75 mm either side of the middle and 7.5 mm above the bottom [E], final when the jack is chosen
+- **Inside, on the board:** no knobs. One jumper, set-once trimmers and a small status LED [D]
 - A 6.35 mm jack was tested in the tin and fits. Its part number is not recorded [O]
 
-A placement study found that everything **fits with changes**: see `docs/feasibility.md`, with parts in `docs/parts-fit.md`. Width and depth are fine. The tight spot is height: nuts must stay below the lid edge at 13.26 mm, and the 6.35 mm jack nut clears it by only 0.26 mm. **This is the main mechanical risk.**
+Everything **fits**, with the HOOYA PJ-603 as a stand-in for both jacks: see `docs/feasibility.md`, with parts in `docs/parts-fit.md`.
+
+**The jack nuts may hit the closed lid. This is accepted:** the lid gets ground away where needed [D]. Do not reject a jack for this reason alone.
 
 Mechanical rules:
 
-- Bolt the 6.35 mm jack to the tin wall with its own nut. Do not let solder joints take cable force
+- Bolt both 6.35 mm jacks to the tin wall with their own nuts. Do not let solder joints take cable force
 - The Nutube lies across the middle of the tin and floats above the board on soft end supports, because it picks up vibration. It connects by thin flexible wires, never directly to the board [D]
 - Use the space below the tube for its own buffers and small parts [D]
-- The two knobs stand on either side of the tube, on one line [D]
 - Insulate the board from the tin floor
 
 ## 4. Signal flow [D]
 
 ```
 guitar -> JFET buffer (1 Mohm) -+
-                                +-> mode switch -> Nutube -> tone / mix -> level pot -> headphone amp -> phones
+ (or drive box)                 +-> mode switch -> Nutube -> level trim / mix -> headphone amp -> phones
 USB <-> CH32V305 <-> CS4272 DAC +                    |            ^
                          |                           |            |
                          +--- backing track, clean --|------------+
@@ -67,12 +69,21 @@ USB <-> CH32V305 <-> CS4272 DAC +                    |            ^
 
 ## 5. Controls [D]
 
-- **Encoder:** USB playback level, synced with the host volume. Push for mode. RGB shows mode and state
-- **Pot:** level of the analog path, works without a USB host. Needs two gangs for stereo
-- Both knobs are inside the tin. The light is only visible with the lid open. No flat thumbwheels
+- **No encoder and no level pot**
+- **USB level:** host volume, applied in the CS4272 (0 to -127 dB in 1 dB steps, control-port mode) [S5]
+- **Guitar level:** the guitar's own volume, or the drive box level. An internal set-once trimmer after the tube and before the USB mix matches it to the headphones. Proposed [O]
+- **Hi-Fi level:** fixed divider after the tube plus the headphone amp gain pins. Measure the tube noise before fixing it, and leave room for a dual trimmer. Proposed [O]
+- The CS4272 resets to 0 dB and not muted [S5]. **Firmware must start muted, then come up at a low level**
+- **Plug detection:** a mono plug shorts ring to sleeve in a stereo jack, which is enough for the guitar. Headphone plugs are stereo, so that jack needs a real switch contact
+- **Status LED:** no host, muted, clipping. Drive it with DC or PWM well above 20 kHz
 - No display, no battery, no aux input, no line out
-- LED states: slow breathing = no host, slow blink = muted, red flash = clipping
-- Drive the LEDs with DC or PWM well above 20 kHz
+
+## 5a. Drive box, separate project [D]
+
+- Guitar -> drive box -> ampermint. Any good classic circuit, not based on the Nutube. A normal pedal works in its place
+- It has its own drive and level controls, so full drive works at low volume
+- Own 9 V supply: battery or a standard 9 V pedal supply. No USB-C and no power from ampermint
+- Stereo input jack, so the battery is connected only while the guitar is plugged in
 
 ## 6. USB bridge: CH32V305RBT6 [D]
 
@@ -164,37 +175,37 @@ Pins [S7]: 1-2 F1, 4 G1, 7 A1, 8 GND, 9 F2, 10 A2, 14 G2, 16-17 F3. The others h
 
 ## 10. Analog blocks, not designed yet [O]
 
-- Guitar input: 1 Mohm, JFET buffer, input protection
+- Guitar input: 1 Mohm, JFET buffer, input protection, headroom for a pedal, which can be much louder than a guitar
 - Nutube stage based on the Korg application notes and the Korg HA-S reference design published on RS DesignSpark
 - Mode switching with low-distortion analog switches
-- Simple tone control for guitar modes
+- Simple tone control for guitar mode
 - Differential to single-ended conversion after the DAC, and the reverse before the ADC
 - Headphone amp for loads from about 32 ohm. Reference headphones: Audio-Technica ATH-M50xBT, 38 ohm, 99 dB/mW, wired
 
 ## 11. PCB [D]
 
 - One 4-layer board, parts on both sides, 0402 passives
+- 65.85 x 54.6 mm, cut straight just behind the two jacks. No board beside them
 - Digital at the left end near USB-C, analog along the rest, headphone return kept away from the guitar input and the Nutube
 - One solid ground plane with careful placement is the starting point. Do not split it without a reason
 - The Nutube floats 5 mm above the board, with only analog parts on the top side below it. Its top is 10.6 mm above the board, which leaves 6 mm to the lid [E]
 
-Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, out of about 4,300 mm2 per side before corners and wall parts [E].
+Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, out of about 3,570 mm2 per side [E].
 
 ## 12. Open questions, most important first
 
-1. Does the lid close over the real 6.35 mm jack and its nut? Only 0.26 mm on paper
-2. Can the board be tilted in past the rim, and does a USB-C plug latch fully?
-3. Which 6.35 mm jack was tested?
-4. Tube support: which material and shape? Confirm stock of the Bourns PEL12T-4216F-S1024 and PTV112-4415A-A103
-5. Clean 5 V supply for the codec
-6. USB high-speed crystal frequency
-7. UAC2 in both directions on the 32 KB CH32V305RBT6, then on an iPhone
+1. Which 6.35 mm stereo jack with a switch contact? PJ-603 (LCSC C309272) is checked as a candidate: body 14 x 12.7, M12 thread, 14 hex nut, 25 deep behind the wall, one switch contact [S8]. At a 7.5 axis its nut overlaps the lid by 1.24
+2. Does the board go in with the jacks fitted (USB-C end first), and does a USB-C plug latch fully?
+3. Tube support: which material and shape?
+4. Clean 5 V supply for the codec
+5. USB high-speed crystal frequency
+6. UAC2 in both directions on the 32 KB CH32V305RBT6, then on an iPhone
 
-If it does not fit, try in this order: a smaller jack or pot, the headphone jack on the left wall, the pot as a side-adjust or thumbwheel type, a second small board for the wall parts, then a bigger tin.
+If it does not fit, try in this order: a smaller jack, a second small board for the wall parts, then a bigger tin.
 
 ## 13. Dropped ideas
 
-Battery (AAA or LiPo), aux jack, line out, OLED, lid window, VFD power light, XMOS, FPGA, STM32F723 (out of stock), CH32V307 (out of stock), one-chip USB codecs (full speed only)
+Encoder, level pot, built-in drive mode, 3.5 mm headphone jack, battery (AAA or LiPo), aux jack, line out, OLED, lid window, VFD power light, XMOS, FPGA, STM32F723 (out of stock), CH32V307 (out of stock), one-chip USB codecs (full speed only), second USB-C port to power the drive box (classic circuits run on 9 V)
 
 ## 14. Sources
 
@@ -205,5 +216,6 @@ Battery (AAA or LiPo), aux jack, line out, OLED, lid window, VFD power light, XM
 - S5: CS4272 datasheet DS593F2, https://statics.cirrus.com/pubs/proDatasheet/CS4272_F2.pdf
 - S6: RS product page for the Nutube 6P1
 - S7: Korg Nutube guide, https://www.korgnutube.com/en/guide
+- S8: HOOYA PJ-603 datasheet, PDF page 4, drawing, https://www.lcsc.com/datasheet/C309272.pdf
 
 Nutube source: retroamplis.com (Spain), EUR 59.90 including VAT when checked in December 2026. Buy one spare.
