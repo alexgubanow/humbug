@@ -77,7 +77,7 @@ The low limit of the MCU pin is about 1.0 V at 3.3 V supply, from the formula gi
 |---|---|---|
 | MAX97220A | 1 PVDD, 2 C1P, 3 PGND, 4 C1N, 5 PVSS, 6 SGND, 7 INR+, 8 INR-, 9 SVDD2, 10 OUTR, 11 BIAS, 12 OUTL, 13 SVDD, 14 INL-, 15 INL+, 16 SHDN, pad to PGND | H1, English and Japanese versions agree |
 | TMUX1136DGS | 1 SEL1, 2 S1A, 3 GND, 4 S2A, 5 SEL2, 6 D2, 7 S2B, 8 VDD, 9 S1B, 10 D1. SEL high connects A | H2 |
-| PJ-603 | as in `docs/nutube.md` | |
+| NRJ6HM-1 | as in `docs/nutube.md` | |
 | TC33X-2-104E | same series as RV1, 3 is the clockwise end. Clockwise is louder | `docs/nutube.md` N5 |
 
 - Footprint of U15: KiCad's TQFN-16 with a 1.23 mm pad, drawn for Maxim package T1633-5. The amp has T1633-4 [H1]. The pad of T1633-5 and T1633-4C is 0.95 to 1.25 mm, the plain T1633-4 row was not readable [H5]. **Check it before the layout**
@@ -95,7 +95,6 @@ TME numbers are empty where none was found or checked.
 ## Open
 
 - Measure on the prototype: noise in all modes, pops at power-up, power-off and mode change, stability with a long headphone cable. The amp allows 470 pF of load [H1]
-- J3 has no footprint yet, because the jack is not chosen. The choice must have a switch contact
 - C61 to C63 add 3 uF behind the input filter, see the plug-in point in `docs/power.md`
 - No extra ESD parts on the headphone jack. The ESD rating of the amp outputs was not found
 - Tone control for guitar is not in the schematic. It could be done in firmware or left to the pedal

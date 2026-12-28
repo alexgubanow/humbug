@@ -55,7 +55,7 @@
 (symbol "TMUX1136DGS_3_1" (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
 (pin power_in line (at 0 7.62 270) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
 (pin power_in line (at 0 -7.62 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
-(symbol "humbug:PJ-603"
+(symbol "humbug:NRJ6HM-1"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -71,7 +71,7 @@
 				)
 			)
 		)
-		(property "Value" "PJ-603"
+		(property "Value" "NRJ6HM-1"
 			(at 0 6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -92,7 +92,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C309272.pdf"
+		(property "Datasheet" "https://www.neutrik.com/media/12016/download/st-nrj6hm-1.PDF"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -103,7 +103,7 @@
 				)
 			)
 		)
-		(property "Description" "6.35 mm stereo jack, normally closed tip switch, panel mount"
+		(property "Description" "6.35 mm stereo jack, normally closed tip switch, panel mount, wired"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -136,7 +136,7 @@
 				)
 			)
 		)
-		(symbol "PJ-603_0_1"
+		(symbol "NRJ6HM-1_0_1"
 			(rectangle
 				(start -5.08 -5.08)
 				(end -6.35 -7.62)
@@ -220,7 +220,7 @@
 				)
 			)
 		)
-		(symbol "PJ-603_1_1"
+		(symbol "NRJ6HM-1_1_1"
 			(pin passive line
 				(at 5.08 0 180)
 				(length 2.54)
@@ -231,7 +231,7 @@
 						)
 					)
 				)
-				(number "5"
+				(number "R"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -249,7 +249,7 @@
 						)
 					)
 				)
-				(number "2"
+				(number "S"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -267,7 +267,7 @@
 						)
 					)
 				)
-				(number "4"
+				(number "T"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -285,7 +285,7 @@
 						)
 					)
 				)
-				(number "3"
+				(number "TN"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1792,18 +1792,18 @@
 (property "Datasheet" "" (at 243.84 88.9 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 (pin "1" (uuid "bf1b5617-8cdf-545f-83a4-883953fd1209"))
 (instances (project "humbug" (path "/6c407cb8-6d35-40f1-9b66-ab9d303d6b4a/7b5a8a71-80c6-5c26-98c3-9eb166c4941d" (reference "#PWR105") (unit 1)))))
-(symbol (lib_id "humbug:PJ-603") (at 254 83.82 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "be7a928c-06ed-5fad-9f4d-4df3c1da5a30")
+(symbol (lib_id "humbug:NRJ6HM-1") (at 254 83.82 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "be7a928c-06ed-5fad-9f4d-4df3c1da5a30")
 (property "Reference" "J3" (at 254 90.17 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-(property "Value" "PJ-603" (at 254 92.71 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-(property "Footprint" "" (at 254 83.82 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-(property "Datasheet" "https://www.lcsc.com/datasheet/C309272.pdf" (at 254 83.82 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-(property "MPN" "PJ-603" (at 254 83.82 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-(property "LCSC" "C309272" (at 254 83.82 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-(property "TME" "" (at 254 83.82 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-(pin "2" (uuid "dcbd9991-95c7-50c5-97c6-740d08f94b4d"))
-(pin "3" (uuid "95a9f94e-ad26-5648-aa60-63bd0f05c114"))
-(pin "4" (uuid "23d0f416-e663-5e96-9136-db9f6ab10ca1"))
-(pin "5" (uuid "ffec34a0-67df-5598-a648-463af98b7ec5"))
+(property "Value" "NRJ6HM-1" (at 254 92.71 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+(property "Footprint" "humbug:Jack_6.35mm_Neutrik_NRJ6HM-1_WirePads" (at 254 83.82 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+(property "Datasheet" "https://www.neutrik.com/media/12016/download/st-nrj6hm-1.PDF" (at 254 83.82 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+(property "MPN" "NRJ6HM-1" (at 254 83.82 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+(property "LCSC" "" (at 254 83.82 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+(property "TME" "NTR-NRJ6HM-1" (at 254 83.82 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+(pin "S" (uuid "dcbd9991-95c7-50c5-97c6-740d08f94b4d"))
+(pin "TN" (uuid "95a9f94e-ad26-5648-aa60-63bd0f05c114"))
+(pin "T" (uuid "23d0f416-e663-5e96-9136-db9f6ab10ca1"))
+(pin "R" (uuid "ffec34a0-67df-5598-a648-463af98b7ec5"))
 (instances (project "humbug" (path "/6c407cb8-6d35-40f1-9b66-ab9d303d6b4a/7b5a8a71-80c6-5c26-98c3-9eb166c4941d" (reference "J3") (unit 1)))))
 (wire (pts (xy 248.92 76.2) (xy 233.68 76.2)) (stroke (width 0) (type default)) (uuid "9c8d63cb-36db-50da-8131-fef5c97115fb"))
 (wire (pts (xy 233.68 76.2) (xy 233.68 60.96)) (stroke (width 0) (type default)) (uuid "049c50cc-080c-54aa-a257-a8f079c82c79"))

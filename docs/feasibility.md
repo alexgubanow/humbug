@@ -2,12 +2,12 @@
 
 2026-12-28. Placement study only: no schematic, no routing. Marks as in `design.md`. Parts and sources are in `docs/parts-fit.md`.
 
-## Verdict: fits, with the lid ground away at the two jacks
+## Verdict: fits, without cutting the lid, using the Neutrik NRJ6HM-1
 
 Layout: `hardware/humbug.kicad_pcb`. USB-C on the left wall, two 6.35 mm jacks on the right wall, the Nutube across the middle, no knobs. The jack is not chosen yet, so the HOOYA PJ-603 stands in for both.
 
 - Both jacks bolt to the tin and connect with short wires. The board ends in a straight edge just behind them, 0.3 mm from the jack bodies
-- With the PJ-603, the lid needs two notches of about 9.5 x 1.3 mm, one per nut, plus some clearance. This is accepted
+- With the PJ-603, the lid needs two notches of about 9.5 x 1.3 mm, one per nut, plus some clearance. Not accepted, the lid stays uncut, so the PJ-603 is out. See `design.md`, section 3
 
 ## Area per side
 

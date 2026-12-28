@@ -441,7 +441,7 @@
 (pin passive line (at 15.24 -2.54 180) (length 2.54) (name "F3" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27)))))
 (pin passive line (at 0 -7.62 90) (length 2.54) (name "F2" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
 (pin passive line (at 5.08 -7.62 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
-	(symbol "PJ-603"
+	(symbol "NRJ6HM-1"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -457,7 +457,7 @@
 				)
 			)
 		)
-		(property "Value" "PJ-603"
+		(property "Value" "NRJ6HM-1"
 			(at 0 6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -478,7 +478,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C309272.pdf"
+		(property "Datasheet" "https://www.neutrik.com/media/12016/download/st-nrj6hm-1.PDF"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -489,7 +489,7 @@
 				)
 			)
 		)
-		(property "Description" "6.35 mm stereo jack, normally closed tip switch, panel mount"
+		(property "Description" "6.35 mm stereo jack, normally closed tip switch, panel mount, wired"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -522,7 +522,7 @@
 				)
 			)
 		)
-		(symbol "PJ-603_0_1"
+		(symbol "NRJ6HM-1_0_1"
 			(rectangle
 				(start -5.08 -5.08)
 				(end -6.35 -7.62)
@@ -606,7 +606,7 @@
 				)
 			)
 		)
-		(symbol "PJ-603_1_1"
+		(symbol "NRJ6HM-1_1_1"
 			(pin passive line
 				(at 5.08 0 180)
 				(length 2.54)
@@ -617,7 +617,7 @@
 						)
 					)
 				)
-				(number "5"
+				(number "R"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -635,7 +635,7 @@
 						)
 					)
 				)
-				(number "2"
+				(number "S"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -653,7 +653,7 @@
 						)
 					)
 				)
-				(number "4"
+				(number "T"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -671,7 +671,7 @@
 						)
 					)
 				)
-				(number "3"
+				(number "TN"
 					(effects
 						(font
 							(size 1.27 1.27)

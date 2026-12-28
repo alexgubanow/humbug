@@ -88,10 +88,10 @@ Turn RV1 and RV2 fully counterclockwise before the first power-up. Raise each un
 | 2N7002 | 1 G, 2 S, 3 D | N3 |
 | BAV99 | 1 anode, 2 cathode, 3 both. KiCad's pin names are misleading, its drawing is right | N4 |
 | TC33X-2-103E | 2 wiper, 3 clockwise end | N5 |
-| PJ-603 | 2 sleeve, 5 ring, 4 tip, 3 switch, closed to the tip without a plug | N6, page 4 |
+| NRJ6HM-1 | S sleeve, R ring, T tip, TN switch, closed to the tip without a plug. The jack also has RN and SN, not used and not in the symbol | N6 |
 
 - V1 has a new footprint, `Nutube_6P1_floating`: 10 wire holes at 2 mm pitch beside the floating tube, 1.0 mm drill [N7]. Which end is pin 1 is an assumption [E], check it before the layout
-- J2 has no footprint yet, because the jack is not chosen
+- J2 and J3 hang on the tin wall. Their footprint `Jack_6.35mm_Neutrik_NRJ6HM-1_WirePads` has four wire holes at 2.54 mm pitch, 1.0 mm drill, in the order S, R, T, TN. Pitch and drill are our choice, not from the drawing [E]
 
 ## Open
 
@@ -107,7 +107,7 @@ Turn RV1 and RV2 fully counterclockwise before the first power-up. Raise each un
 - N3: Nexperia 2N7002, https://www.lcsc.com/datasheet/C65189.pdf
 - N4: Nexperia BAV99, https://www.lcsc.com/datasheet/C2500.pdf
 - N5: Bourns TC33, https://www.lcsc.com/datasheet/C719176.pdf
-- N6: HOOYA PJ-603, https://www.lcsc.com/datasheet/C309272.pdf
+- N6: Neutrik drawing ST-NRJ6HM-1, https://www.neutrik.com/media/12016/download/st-nrj6hm-1.PDF
 - N7: Korg Nutube guide, https://www.korgnutube.com/en/guide
 - N8: https://www.analog.com/en/products/max97220a.html
 - N9: MAX97220A to MAX97220E datasheet, https://www-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/MAX97220A-MAX97220E.pdf

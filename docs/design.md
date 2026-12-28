@@ -41,16 +41,23 @@ A closed Altoids tin that works as a headphone amp, a guitar practice amp and a 
 - Opening through the rim 90.30 x 55.60 mm; depth from the floor to the underside of the rim 19 mm; rim 1.7 mm, measured [D]
 - Lid: plain, no window, bonded to ground with a spring contact or conductive tape [D]
 - **Left short wall:** USB-C only, centred [D]
-- **Right short wall:** two 6.35 mm jacks, guitar and headphones, both with plug detection [D]. Holes 9.75 mm either side of the middle and 7.5 mm above the bottom [E], final when the jack is chosen
+- **Right short wall:** two 6.35 mm jacks, guitar and headphones, both with plug detection [D]. Holes 8.75 mm either side of the middle and 6.63 mm above the bottom [E], for the NRJ6HM-1
 - **Inside, on the board:** no knobs. One jumper, set-once trimmers and a small status LED [D]
 - A 6.35 mm jack was tested in the tin and fits. Its part number is not recorded [O]
 
 Everything **fits**, with the HOOYA PJ-603 as a stand-in for both jacks: see `docs/feasibility.md`, with parts in `docs/parts-fit.md`.
 
-**The jack nuts may hit the closed lid. This is accepted:** the lid gets ground away where needed [D]. Do not reject a jack for this reason alone.
+**The lid is not cut or ground [D].** Jacks, nuts and the USB plug body have to stay below the lid edge, 13.26 above the bottom.
 
 Mechanical rules:
 
+- The board sits on 3D printed rails, not on the bottom of the tin [D]. The rails also have to stop it from sliding when the USB plug goes in
+- The board ends before the jacks. The jacks hang on the wall and connect with short wires, so cable force does not reach the board [D]
+- USB-C and the jacks are each centred on their own wall [D]. That is the middle of the wall below the lid edge, 6.63 above the bottom [E]. Checked in a 3D model with the NRJ6HM-1, without collisions:
+  - Board from 3.4 to 5.0 above the bottom, tube top at 15.6 [E, calculated]
+  - Jack holes 8.75 either side of the middle, pins up, nuts with a flat side up. The nuts end 0.28 below the lid edge. With a corner up they would overlap it by 0.7, so set the angle with a thin washer [E, calculated]
+  - A plug body 15 thick reaches 0.9 below the tin, so the tin needs feet [E, calculated]
+  - Jacks go in first, then the board [E]
 - Bolt both 6.35 mm jacks to the tin wall with their own nuts. Do not let solder joints take cable force
 - The Nutube lies across the middle of the tin and floats above the board on soft end supports, because it picks up vibration. It connects by thin flexible wires, never directly to the board [D]
 - Use the space below the tube for its own buffers and small parts [D]
@@ -217,7 +224,7 @@ Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, 
 
 ## 12. Open questions, most important first
 
-1. Which 6.35 mm stereo jack with a switch contact? PJ-603 (LCSC C309272) is checked as a candidate: body 14 x 12.7, M12 thread, 14 hex nut, 25 deep behind the wall, one switch contact [S8]. At a 7.5 axis its nut overlaps the lid by 1.24
+1. Put the Neutrik NRJ6HM-1 into the board layout in place of the PJ-603 stand-ins, with its wire holes near the jack end of the board. The symbol and footprint are drawn. Each jack also needs one NRJ-NUT-MN nut, which is not in the schematic
 2. Does the board go in with the jacks fitted (USB-C end first), and does a USB-C plug latch fully?
 3. Tube support: which material and shape?
 4. Measure the 30 V boost noise on the prototype, see `docs/power.md`
