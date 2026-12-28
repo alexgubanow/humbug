@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ampermint")(type "KiCad")(uri "${KIPRJMOD}/ampermint.kicad_sym")(options "")(descr "ampermint project symbols"))
+)

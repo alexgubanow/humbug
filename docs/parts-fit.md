@@ -1,6 +1,6 @@
 # Parts for the fit study
 
-Status, 2026-12-28. Board parts below are **candidates that prove the space**, not decisions. The result is in `docs/feasibility.md`.
+Status, 2026-12-28. Board parts below are **candidates that prove the space**, not decisions. The result is in `docs/feasibility.md`. Since then the codec changed to the TAC5212 (4 x 4 mm, `docs/design.md`), and the power section now has one boost, one inductor and no 5 V LDO (`docs/power.md`).
 
 Marks: **[M]** measured by Alex, **[S]** read from a datasheet, **[E]** estimate or assumption, **[O]** open. All sizes in mm.
 

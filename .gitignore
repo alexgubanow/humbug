@@ -23,6 +23,7 @@ target/
 Thumbs.db
 desktop.ini
 .vscode/
-hardware/.history
-hardware/.konnect
-Claude outputs/
+hardware/.history/
+hardware/.sch-tmp/*
+hardware/.konnect/*
+

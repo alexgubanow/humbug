@@ -61,7 +61,7 @@ Mechanical rules:
 ```
 guitar -> JFET buffer (1 Mohm) -+
  (or drive box)                 +-> mode switch -> Nutube -> level trim / mix -> headphone amp -> phones
-USB <-> CH32V305 <-> CS4272 DAC +                    |            ^
+USB <-> CH32V305 <-> TAC5212 DAC+                    |            ^
                          |                           |            |
                          +--- backing track, clean --|------------+
                          ADC <--- guitar after tube -+
@@ -70,10 +70,10 @@ USB <-> CH32V305 <-> CS4272 DAC +                    |            ^
 ## 5. Controls [D]
 
 - **No encoder and no level pot**
-- **USB level:** host volume, applied in the CS4272 (0 to -127 dB in 1 dB steps, control-port mode) [S5]
+- **USB level:** host volume, applied in the TAC5212 (27 to -100 dB in 0.5 dB steps, over I2C) [S11]. Do not use the range above 0 dB
 - **Guitar level:** the guitar's own volume, or the drive box level. An internal set-once trimmer after the tube and before the USB mix matches it to the headphones. Proposed [O]
 - **Hi-Fi level:** fixed divider after the tube plus the headphone amp gain pins. Measure the tube noise before fixing it, and leave room for a dual trimmer. Proposed [O]
-- The CS4272 resets to 0 dB and not muted [S5]. **Firmware must start muted, then come up at a low level**
+- The TAC5212 volume defaults to 0 dB [S11]. **Firmware must start muted, then come up at a low level**
 - **Plug detection:** a mono plug shorts ring to sleeve in a stereo jack, which is enough for the guitar. Headphone plugs are stereo, so that jack needs a real switch contact
 - **Status LED:** no host, muted, clipping. Drive it with DC or PWM well above 20 kHz
 - No display, no battery, no aux input, no line out
@@ -125,27 +125,26 @@ Firmware language is not decided. Rust with `ch32-hal` is the proposal; C is the
 - Explicit or implicit feedback: choose during the prototype [O]
 - Volume and mute control exposed, unique serial number per unit
 
-## 7. Codec: CS4272 [D]
+## 7. Codec: TAC5212 [D]
 
-28-pin TSSOP, 9.7 x 4.4 mm body, 0.65 mm pitch [S5]
+Texas Instruments TAC5212IRGER, 24-pin VQFN, 4 x 4 mm, with a thermal pad that is its ground [S5]. It replaced the CS4272, which is obsolete. Stock is thin and the lead time is 26 weeks, so buy early: LCSC C44853694 had 144 and Mouser 29 in December 2026.
 
 | Supply | Range | Typical current [S5] |
 |---|---|---|
-| VA | 4.75 to 5.25 V | 45 mA |
-| VD | 3.1 to 5.25 V | about 24 mA at 3.3 V |
-| VL | 2.37 to 5.25 V | |
+| AVDD | 3.0 to 3.6 V (1.8 V mode also possible) | 28.5 mA with ADC, DAC, MICBIAS and PLL on |
+| IOVDD | 3.0 to 3.6 V (1.8 and 1.2 V modes also possible) | 0.3 mA |
 
-Pins, software mode [S5]: 1 XTI, 2 XTO, 3 MCLK, 4 LRCK, 5 SCLK, 6 SDOUT, 7 SDIN, 8 DGND, 9 VD, 10 VL, 11 SCL, 12 SDA, 13 AD0, 14 RST, 15 VCOM, 16 AINA-, 17 AINA+, 18 AINB+, 19 AINB-, 20 VA, 21 AGND, 22 FILT+, 23 AMUTEC, 24 AOUTA-, 25 AOUTA+, 26 AOUTB+, 27 AOUTB-, 28 BMUTEC
+Pins [S5]: 1 DREG, 2 BCLK, 3 FSYNC, 4 DOUT, 5 DIN, 6 IOVDD, 7 SCL, 8 SDA, 9 GPIO1, 10 GPIO2, 11 GPO1, 12 GPI1, 13 ADDR, 14 MICBIAS, 15 IN1P, 16 IN1M, 17 IN2P, 18 IN2M, 19 OUT1M, 20 OUT1P, 21 OUT2P, 22 OUT2M, 23 AVDD, 24 VREF, pad VSS
 
-- Analog inputs and outputs are differential: about 5.6 Vpp in and 4.8 Vpp out at full scale with VA = 5 V [S5]
-- LRCK and SCLK are shared by the ADC and DAC, so both run at one rate
+- Dynamic range 119 dB ADC and 120 dB DAC, both differential [S9]
+- Full scale: 2 Vrms differential or 1 Vrms single-ended, for inputs and outputs [S9]
+- VREF needs at least 1 uF to ground [S5]. Capacitors for AVDD, IOVDD and DREG: read the application section [O]
 
 ### Clocking
 
-- CS4272 is clock master [D]
-- Two oscillators, 24.576 MHz (48k family) and 22.5792 MHz (44.1k family), selected by firmware [D]
-- **Control-port (I2C) mode is mandatory.** At 192 kHz with a 24.576 MHz input clock the ratio is 128. In control-port mode this gives SCLK = 64 x Fs, enough for 24-bit. Stand-alone master mode with an external clock gives only 32 x Fs, which is 16 bits per channel [S5]
-- After reset, write 03h to register 07h within 10 ms, load the registers, then clear PDN [S5]
+- The codec is clock master [D]. The master clock goes into a GPIO or GPI1 pin, 36.864 MHz at most [S5]
+- Two oscillators, 24.576 MHz and 22.5792 MHz, selected by firmware [D]. One 24.576 MHz oscillator could serve both families through the PLL [S10]. Proposed, decide on the codec sheet [O]
+- Control over I2C
 
 ## 8. Nutube 6P1 [D]
 
@@ -153,13 +152,16 @@ Pins, software mode [S5]: 1 XTI, 2 XTO, 3 MCLK, 4 LRCK, 5 SCLK, 6 SDOUT, 7 SDIN,
 |---|---|
 | Size | 45 x 16 x 5.6 mm without pins [S6] |
 | Filament | 0.7 V, 17 mA per triode. **Do not exceed, it burns out** [S7] |
-| Anode supply | 5 to 80 V, 12 V typical [S7] |
-| Anode load | 100k to 330k [S7] |
-| Grid bias | 2 to 3 V at 12 V, through 10k to 33k, trimmer per triode [S7] |
+| Anode supply | 5 to 80 V [S12]. We use 30 V, for lower distortion [D] |
+| Anode power | 1.7 mW at most [S12] |
+| Anode load | 100k to 330k [S7]. At 30 V use 330k, and never less than 150k |
+| Grid bias | 1.5 to 3.5 V at 12 V [S12], through 10k to 33k, trimmer per triode [S7]. Also positive at 30 V [S12] |
 | Gain | 14 dB per triode at 12 V, 17 dB at 30 V [S7] |
 
 Pins [S7]: 1-2 F1, 4 G1, 7 A1, 8 GND, 9 F2, 10 A2, 14 G2, 16-17 F3. The others have no pin.
 
+- Drive the grid at about -25 to -15 dBu. THD+N is lowest there at 30 V, see the table in `docs/power.md`, so the DAC level must be reduced in front of the tube
+- 10 uF across each filament lowers the noise by 9 dB [S12]
 - The low grid resistance loads the source, so each grid needs a buffer in front
 - The anode is high impedance, so each anode needs a high-impedance buffer after it
 - Series resistor from 3.3 V: (3.3 - 0.7) / 0.017 = about 150 ohm per filament. Verify by measurement
@@ -168,9 +170,10 @@ Pins [S7]: 1-2 F1, 4 G1, 7 A1, 8 GND, 9 F2, 10 A2, 14 G2, 16-17 F3. The others h
 
 - USB-C 5 V only, 5.1k on each CC pin, ESD protection [D]
 - Ferrite and LC input filter, separate LDOs for digital and analog [D]
-- **5 V for the codec:** VA needs at least 4.75 V and USB voltage can be lower at the device. Use a small boost to about 5.5 to 6 V and a low-noise 5.0 V LDO, or show that a simpler supply is safe [O]
-- Nutube anode: 12 V or more, boosted and well filtered. It could share a converter with the codec supply [O]
-- Total current: about 200 to 250 mA [E]
+- Drawn in `hardware/power.kicad_sch`. Values, reasons, pin checks and sources are in `docs/power.md`
+- One 5 V rail straight from USB. It feeds the two 3.3 V LDOs and the boost [D]
+- Nutube anode: 30 V from a 1.2 MHz fixed-frequency boost (TPS61170), filtered by a transistor stage to about 29 V, 10 mA budget [D]
+- Total current: about 250 mA [E]
 - iPhone accessory power limit and USB power limits before enumeration: recheck against Apple and USB documents [O]
 
 ## 10. Analog blocks, not designed yet [O]
@@ -179,7 +182,8 @@ Pins [S7]: 1-2 F1, 4 G1, 7 A1, 8 GND, 9 F2, 10 A2, 14 G2, 16-17 F3. The others h
 - Nutube stage based on the Korg application notes and the Korg HA-S reference design published on RS DesignSpark
 - Mode switching with low-distortion analog switches
 - Simple tone control for guitar mode
-- Differential to single-ended conversion after the DAC, and the reverse before the ADC
+- DAC and ADC connections. The TAC5212 also works single-ended, so this may need no op-amps
+- Op-amp supply: 3.3 V parts, or JFET followers from 30 V as in the Korg circuit
 - Headphone amp for loads from about 32 ohm. Reference headphones: Audio-Technica ATH-M50xBT, 38 ohm, 99 dB/mW, wired
 
 ## 11. PCB [D]
@@ -197,7 +201,7 @@ Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, 
 1. Which 6.35 mm stereo jack with a switch contact? PJ-603 (LCSC C309272) is checked as a candidate: body 14 x 12.7, M12 thread, 14 hex nut, 25 deep behind the wall, one switch contact [S8]. At a 7.5 axis its nut overlaps the lid by 1.24
 2. Does the board go in with the jacks fitted (USB-C end first), and does a USB-C plug latch fully?
 3. Tube support: which material and shape?
-4. Clean 5 V supply for the codec
+4. Measure the 30 V boost noise on the prototype, see `docs/power.md`
 5. USB high-speed crystal frequency
 6. UAC2 in both directions on the 32 KB CH32V305RBT6, then on an iPhone
 
@@ -213,9 +217,13 @@ Encoder, level pot, built-in drive mode, 3.5 mm headphone jack, battery (AAA or 
 - S2: CH32FV2x_V3x reference manual, SPI/I2S registers (chapter 20), https://ch32-riscv-ug.github.io/CH32V307/datasheet_en/CH32FV2x_V3xRM.PDF
 - S3: https://github.com/ch32-rs/ch32-hal/pull/229
 - S4: https://github.com/ImLaPiGe/CH32V307-USBHS-Audio
-- S5: CS4272 datasheet DS593F2, https://statics.cirrus.com/pubs/proDatasheet/CS4272_F2.pdf
+- S5: TAC5212 datasheet, https://www.ti.com/lit/ds/symlink/tac5212.pdf
 - S6: RS product page for the Nutube 6P1
 - S7: Korg Nutube guide, https://www.korgnutube.com/en/guide
 - S8: HOOYA PJ-603 datasheet, PDF page 4, drawing, https://www.lcsc.com/datasheet/C309272.pdf
+- S9: https://www.ti.com/product/TAC5212
+- S10: TI application note SLAAEG6A, https://www.ti.com/lit/an/slaaeg6a/slaaeg6a.pdf
+- S11: TAD5212 datasheet, the DAC-only version of the same family, https://www.ti.com/lit/ds/symlink/tad5212.pdf. Confirm in the TAC5212 register map
+- S12: Korg Nutube 6P1 datasheet MBBZ-009-S05B
 
 Nutube source: retroamplis.com (Spain), EUR 59.90 including VAT when checked in December 2026. Buy one spare.

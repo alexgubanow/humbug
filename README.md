@@ -20,7 +20,7 @@ There are no knobs. The computer sets the USB volume and the guitar sets its own
 ## Planned design
 
 - **USB audio:** CH32V305RBT6 with its built-in high-speed PHY, USB Audio Class 2.0, asynchronous
-- **Codec:** CS4272, target 24-bit / 192 kHz in both directions
+- **Codec:** TAC5212, target 24-bit / 192 kHz in both directions
 - **Clocks:** two audio oscillators (24.576 and 22.5792 MHz), codec as clock master
 - **Tube stage:** Korg Nutube 6P1, floating on soft supports with flexible wires
 - **Guitar input:** 6.35 mm jack, 1 MΩ, JFET buffer
@@ -41,7 +41,7 @@ The full design, sources and open questions are in [docs/design.md](docs/design.
 
 - Which 6.35 mm jack to use
 - USB Audio Class 2.0 in both directions at 192 kHz on the 32 KB CH32V305RBT6
-- A clean 5 V supply for the codec from USB power
+- Noise of the 30 V Nutube supply
 
 ## Layout
 
