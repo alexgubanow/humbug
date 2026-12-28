@@ -2,7 +2,7 @@
 
 A pocket Nutube 6P1 headphone amp, guitar practice amp and USB audio interface in an Altoids tin.
 
-**Status: design stage.** The power and codec schematics are drawn, and nothing has been built. Everything below is a plan and may change.
+**Status: design stage.** All schematic sheets are drawn, and nothing has been built. Everything below is a plan and may change.
 
 ## What it does
 
@@ -24,6 +24,7 @@ There are no knobs. The computer sets the USB volume and the guitar sets its own
 - **Clocks:** one 24.576 MHz audio oscillator, codec as clock master
 - **Tube stage:** Korg Nutube 6P1, floating on soft supports with flexible wires
 - **Guitar input:** 6.35 mm jack, 1 MΩ, OPA1677 buffer
+- **Headphone amp:** MAX97220A, 6.35 mm jack, mixes the tube and the clean signal
 - **Power:** USB-C 5 V only, no battery
 - **PCB:** one 4-layer board with parts on both sides
 - **Hosts:** Windows, macOS, Linux, Android and USB-C iPhones, no custom driver

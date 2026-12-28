@@ -57,14 +57,12 @@ A stereo plug in the guitar jack is not detected.
 
 Turn RV1 and RV2 fully counterclockwise before the first power-up. Raise each until U13 pin 8 (left) or pin 14 (right) reads 15 V. Then fine-tune for the lowest distortion.
 
-## For the next sheet
+## Outputs
 
-- TUBE_L and TUBE_R jump by up to about 15 V at power-up while C49 and C50 charge. The ADC and the headphone amp need protection and a mute until this settles
-- A hard-driven tube can swing more than 10 Vpp. The ADC input takes 1 Vrms, so it needs a divider
-- C49 and C50 are 2.2 uF. A 10k load gives a corner of about 7 Hz, higher when they lose value at 15 V
-- The set-once guitar and Hi-Fi level trimmers go after these outputs
+- TUBE_L and TUBE_R jump by up to about 15 V at power-up while C49 and C50 charge, and a hard-driven tube can swing more than 10 Vpp. The mute, the level trimmers and the divider for the ADC are in `docs/headphones.md`
+- C49 and C50 are 2.2 uF. The headphone sheet loads them with 7.9k at least, a corner of about 9 Hz, higher when they lose value at 15 V
 
-## Headphone amp, for the next sheet
+## Why the MAX97220A
 
 **MAX97220A** [D], LCSC C2682711 for the MAX97220AETE+T. It is in production [N8].
 
@@ -77,7 +75,7 @@ Turn RV1 and RV2 fully counterclockwise before the first power-up. Raise each un
 - Its gain is set by input and feedback resistors, 4.7k to 100k, so it can add the tube and the clean signal [N9]
 - Its output is centred on ground, so it needs no large output capacitors. Noise is 7 uV, A-weighted [N9]
 - 1 Vrms gives the 38 ohm ATH-M50xBT about 26 mW, about 113 dB [E]
-- The shutdown pin can keep the headphones quiet at power-up. A spare MCU pin can drive it
+- The shutdown pin keeps the headphones quiet at power-up
 - **The codec could drive headphones without an amp**, but each channel would need 220 to 470 uF in series, the guitar would be silent until the firmware sets the codec up, and mixing guitar and USB without feeding the mix back to the tube is not confirmed
 
 ## Pins checked

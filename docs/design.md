@@ -26,7 +26,7 @@ A closed Altoids tin that works as a headphone amp, a guitar practice amp and a 
 | Selected by | Guitar jack empty | Guitar cable plugged in |
 | Source | USB playback, stereo | Guitar, mono |
 | Nutube | One triode per channel | One triode per channel, guitar feeds both |
-| USB playback | Through the tube. The firmware can also offer a clean mode around it [O] | Mixed in clean after the tube |
+| USB playback | Through the tube. The firmware can also offer a clean mode around it, with the tube switched off | Mixed in clean after the tube |
 | USB recording | None | Guitar after the tube |
 
 - A jumper forces Hi-Fi with the guitar still plugged in. No jumper means automatic [D]
@@ -71,8 +71,8 @@ USB <-> CH32V307 <-> TAC5212 DAC+                    |            ^
 
 - **No encoder and no level pot**
 - **USB level:** host volume, applied in the TAC5212 (27 to -100 dB in 0.5 dB steps, over I2C) [S11]. Do not use the range above 0 dB
-- **Guitar level:** the guitar's own volume, or the drive box level. An internal set-once trimmer after the tube and before the USB mix matches it to the headphones. Proposed [O]
-- **Hi-Fi level:** fixed divider after the tube plus the gain resistors of the headphone amp. Measure the tube noise before fixing it, and leave room for a dual trimmer. Proposed [O]
+- **Guitar level:** the guitar's own volume, or the drive box level. An internal set-once trimmer per channel, after the tube and before the USB mix, matches it to the headphones. See `docs/headphones.md`
+- **Hi-Fi level:** the same trimmers, plus the codec volume
 - The TAC5212 volume defaults to 0 dB [S11]. **Firmware must start muted, then come up at a low level**
 - **Plug detection:** a mono plug shorts ring to sleeve in a stereo jack, which is enough for the guitar. Headphone plugs are stereo, so that jack needs a real switch contact
 - **Status LED:** no host, muted, clipping. Drive it with DC or PWM well above 20 kHz
@@ -181,7 +181,7 @@ Pins [S7]: 1-2 F1, 4 G1, 7 A1, 8 GND, 9 F2, 10 A2, 14 G2, 16-17 F3. The others h
 - Drawn in `hardware/power.kicad_sch`. Values, reasons, pin checks and sources are in `docs/power.md`
 - One 5 V rail straight from USB. It feeds the two 3.3 V LDOs and the boost [D]
 - Nutube anode: 30 V from a 1.2 MHz fixed-frequency boost (TPS61170), filtered by a transistor stage to about 29 V, 15 mA budget [D]
-- Total current: about 290 mA [E]
+- Total current: about 305 mA [E]
 - iPhone accessory power limit and USB power limits before enumeration: recheck against Apple and USB documents [O]
 
 ## 10. Analog blocks
@@ -192,12 +192,17 @@ Guitar input and Nutube stage [D], drawn in `hardware/nutube.kicad_sch`. Values,
 - Nutube stage after the Korg basic circuit, with an OPA1679 on +30VA instead of single JFETs
 - No analog switch. Resistors mix guitar and DAC in front of the tube, the empty jack mutes the guitar, and the firmware chooses the DAC outputs
 
+Headphone amp, mix and recording feed, drawn in `hardware/headphones.kicad_sch`. Values, reasons, pin checks and open points are in `docs/headphones.md`:
+
+- MAX97220A on +5V [D]. It drives the headphones for the tube and the clean path and mixes them with resistors, so no mixer chip is needed
+- A TMUX1136 switch takes the tube out of the mix for the clean Hi-Fi mode and at power-up
+- One level trimmer per channel for the tube, and a -20 dB feed to the ADC
+- Muted until the firmware turns it on
+- Reference headphones: Audio-Technica ATH-M50xBT, 38 ohm, 99 dB/mW, wired
+
 Not designed yet [O]:
 
-- Level trim, mix with the clean USB signal, and the ADC feed
 - Simple tone control for guitar mode
-- Protection and mute for the headphone amp and the ADC: the tube outputs jump by about 15 V at power-up, see `docs/nutube.md`
-- Headphone amp: MAX97220A on +5V [D]. It drives the headphones for the tube and the clean path and mixes them with resistors, so no mixer chip is needed. Reasons and sources are in `docs/nutube.md`. Reference headphones: Audio-Technica ATH-M50xBT, 38 ohm, 99 dB/mW, wired
 
 ## 11. PCB [D]
 

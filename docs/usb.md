@@ -35,10 +35,13 @@ The datasheet limits the I2S clock to **8 MHz**, as master and as slave [U1, tab
 | CLK_EN | PC6 | 37 | GPIO, held low by R10 on the codec sheet until the firmware drives it |
 | GUITAR_DET, input | PC4 | 24 | GPIO, low with a guitar plug, see `docs/nutube.md` |
 | HIFI, input | PC5 | 25 | GPIO, high with the Hi-Fi jumper. Never drive it low |
+| HP_EN, output | PC1 | 9 | GPIO, high turns the headphone amp on, see `docs/headphones.md` |
+| TUBE_EN, output | PC2 | 10 | GPIO, high connects the tube to the headphone amp |
+| HP_DET, input | PC3 | 11 | GPIO, high with a headphone plug |
 | Status LED | PC9 | 40 | TIM8_CH4, so PWM is possible |
 | SWDIO / SWCLK | PA13 / PA14 | 46 / 49 | Debug |
 
-Free: PA0 to PA12, PB0, PB1, PB4, PB8, PB9, PC0 to PC3, PC7, PC8, PC10 to PC12, PD2. Headphone plug detection and any mute or amp enable go there.
+Free: PA0 to PA12, PB0, PB1, PB4, PB8, PB9, PC0, PC7, PC8, PC10 to PC12, PC13 to PC15, PD2.
 
 ## Crystal
 

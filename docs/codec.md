@@ -35,7 +35,7 @@ Stereo in plus stereo out at 192 kHz works in TI's own measurements [C4, table 2
 | VREF | 1 uF, which is also the minimum | C1, figure 9-1 and section 7.3.5 |
 | MICBIAS | none, not used and off by default | C1, section 7.3.6 |
 
-- C23 to C26 are 2.2 uF. With the 5.5k input impedance the corner is 13 Hz, with 11k it is 6.6 Hz. INxM must reach ground through its own capacitor when AC-coupled [C1]. Above 1 uF the quick-charge time (INCAP_QCHG) must be raised [C1]
+- C23 to C26 are 2.2 uF. With the 5.5k input impedance the corner is 13 Hz, with 11k it is 6.6 Hz. The recording feed in `docs/headphones.md` expects 11k, the 10k setting. INxM must reach ground through its own capacitor when AC-coupled [C1]. Above 1 uF the quick-charge time (INCAP_QCHG) must be raised [C1]
 - R8 and R9 are 5.1k, the value already used on the power sheet. At 400 kHz the bus may have about 69 pF. The 1k in TI's figure would draw 3.3 mA, over the 3 mA the pin is rated for in fast mode [C1]
 - C27 is 0.1 uF. Kyocera asks for a 0.01 uF high-frequency capacitor next to the oscillator [C3]
 - R10 is 5.1k. Kyocera does not give the strength of the pull-up inside the oscillator, so measure that pin 1 stays below 1 V [E]

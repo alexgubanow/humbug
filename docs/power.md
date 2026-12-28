@@ -7,9 +7,9 @@ Schematic: `hardware/power.kicad_sch`, 2026-12-28. Marks as in `docs/design.md`.
 | Rail | From | Made by | Feeds |
 |---|---|---|---|
 | VBUS | USB-C | | U17 clamp, input filter |
-| +5V | VBUS through FB1 | | both LDOs, boost |
+| +5V | VBUS through FB1 | | both LDOs, boost, headphone amp |
 | +3V3 | +5V | U7 TPS7A2033 | CH32V307, codec IOVDD, clocks, LED |
-| +3.3VA | +5V | U6 TPS7A2033 | codec AVDD, Nutube filaments and grid bias, headphone amp |
+| +3.3VA | +5V | U6 TPS7A2033 | codec AVDD, Nutube filaments and grid bias, the switch on the headphone sheet |
 | VBOOST, 30.4 V | +5V | U3 TPS61170, 1.2 MHz | Q1 only |
 | +30VA, about 29 V [E] | VBOOST | Q1 with R7 and C14 as a filter | Nutube anodes and the op-amps on the Nutube sheet, 15 mA budget [E] |
 
@@ -45,9 +45,10 @@ Values are read from the graph. The lowest point at 30 V is about 0.04% near -24
 | Load | At the rail | At USB |
 |---|---|---|
 | +3V3: MCU 22.4 mA typ [P7], clocks, USB PHY unknown | 65 mA | 65 mA |
-| +3.3VA: codec 28.5 mA with ADC, DAC and PLL on [P8], filaments 34 mA, headphone amp | 105 mA | 105 mA |
+| +3.3VA: codec 28.5 mA with ADC, DAC and PLL on [P8], filaments 34 mA | 63 mA | 63 mA |
+| +5V: headphone amp, both channels at 1 Vrms into 38 ohm, see `docs/headphones.md` | 55 mA | 55 mA |
 | +30VA, full budget | 15 mA | 120 mA |
-| **Total** | | **about 290 mA** |
+| **Total** | | **about 305 mA** |
 
 ## Pins checked
 
@@ -64,9 +65,9 @@ Values are read from the graph. The lowest point at 30 V is about 0.04% near -24
 - No TME number found or checked for the TPS61170DRVR, MBR0540T1G, SRN4018TA-100M, 237k, 10k, 680 pF, 1 ohm and 2.2 uF 50 V parts. Their TME field is empty
 - LCSC stock when checked: the USB4105 page said out of stock. The TPS61170DRVR had 31130
 - Measure +30VA noise in the audio band on the prototype
-- USB allows 10 uF at plug-in. The input has 9.9 uF nominal, plus the boost output that charges through L1 and D1. Confirm with the iPhone
+- USB allows 10 uF at plug-in. The input has 9.9 uF nominal, plus 3 uF at the headphone amp behind FB1, plus the boost output that charges through L1 and D1. Confirm with the iPhone
 - No fuse on VBUS, and +30VA is not short-circuit proof. With the boost off, +5V still reaches +30VA through L1 and D1
-- The guitar and Nutube op-amps take 10.1 mA typical, 12.6 mA at most, of the 15 mA +30VA budget, see `docs/nutube.md`. The base current of Q1 through R7 then costs up to about 1.4 V, so +30VA is 28 to 29 V [E]. The headphone amp MAX97220A will run from +5V, not from +3.3VA as in the table above
+- The guitar and Nutube op-amps take 10.1 mA typical, 12.6 mA at most, of the 15 mA +30VA budget, see `docs/nutube.md`. The base current of Q1 through R7 then costs up to about 1.4 V, so +30VA is 28 to 29 V [E].
 
 ## Sources
 
