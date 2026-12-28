@@ -23,5 +23,6 @@ target/
 Thumbs.db
 desktop.ini
 .vscode/
+hardware/.history
 hardware/.konnect
 Claude outputs/
