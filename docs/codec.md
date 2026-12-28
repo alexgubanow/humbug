@@ -18,7 +18,21 @@ Schematic: `hardware/codec.kicad_sch`, 2026-12-28. Marks as in `docs/design.md`.
 - **Separate outputs for the tube and the clean path.** Each output pin can be an independent single-ended output with its own volume [C1]. OUT1P and OUT2P feed the tube, OUT1M and OUT2M carry the clean backing track. This saves the analog switch, see `docs/nutube.md`
 - **Clock off until the firmware asks for it.** The digital inputs must not toggle while the supplies come up [C1]. R10 holds the oscillator in standby, and CLK_EN starts it
 
+## Why the TAC5212
+
+Compared again on 2026-12-28, for the 24-bit / 96 kHz target. Dynamic range is for differential signals.
+
+| Codec | ADC / DAC dynamic range | Fit |
+|---|---|---|
+| CS4282P [C5] | 123 / 129 dB | Best on paper. Needs op-amps at the DAC outputs [C6], and has one stereo output instead of our two |
+| **TAC5212** [C1] | 119 / 120 dB | Four single-ended outputs, no op-amps |
+| AK4558 [C7] | 108 / 108 dB | One stereo output |
+
+The better DAC would not be heard: the clean path is limited to about 98 dB by the headphone amp stage at 1 Vrms, and the tube path to about 73 dB [E].
+
 ## 192 kHz
+
+Not a target since 2026-12-28, see `docs/design.md`. Kept for reference.
 
 Stereo in plus stereo out at 192 kHz works in TI's own measurements [C4, table 2-2]: two channels, ADC and DAC both on, PLL on, 32-bit words, BCLK at 64 x FSYNC. Single-ended line out with linear phase filters gave 110.6 dB DAC dynamic range and 25.1 mA from 3.3 V.
 
@@ -53,7 +67,7 @@ Stereo in plus stereo out at 192 kHz works in TI's own measurements [C4, table 2
 ## Pins and footprint checked
 
 - All 24 pins, the four corner pads and the thermal pad against C1, table 5-1
-- **The package is RGE0024R, which has four extra ground pads in the corners, A1 to A4.** KiCad has only the versions without them, so the footprint in `hardware/ampermint.pretty` is drawn from C1, PDF pages 243 to 245
+- **The package is RGE0024R, which has four extra ground pads in the corners, A1 to A4.** KiCad has only the versions without them, so the footprint in `hardware/humbug.pretty` is drawn from C1, PDF pages 243 to 245
 - KC2520Z: 1 standby, 2 GND, 3 output, 4 VCC [C3]
 
 ## Sourcing
@@ -64,8 +78,7 @@ Stereo in plus stereo out at 192 kHz works in TI's own measurements [C4, table 2
 
 ## Open
 
-- TI measured 192 kHz with an external bit clock. Confirm it on the prototype with the codec as clock master
-- Four DAC outputs at once at 192 kHz are not confirmed. The design uses two at a time
+- Confirm 96 kHz in both directions on the prototype with the codec as clock master
 - Jitter and noise at 44.1 kHz from the 24.576 MHz clock: measure on the prototype
 - The 10 uF capacitors behind the two LDOs add to the plug-in charge, see the USB point in `docs/power.md`
 
@@ -75,5 +88,8 @@ Stereo in plus stereo out at 192 kHz works in TI's own measurements [C4, table 2
 - C2: TI application note SLAAEG6A, sections 3.3 and 3.4, https://www.ti.com/lit/an/slaaeg6a/slaaeg6a.pdf
 - C3: Kyocera KC2520Z C1KX00 specification, 25 MHz version, https://ele.kyocera.com/assets/products/crystal-device/specification/KC2520Z25.0000C1KX00_e.pdf
 - C4: TI application note SBAA611, https://www.ti.com/lit/pdf/SBAA611
+- C5: https://cirrus.com/products/cs4282p
+- C6: CS4282P evaluation board guide, https://statics.cirrus.com/pubs/manual/CDB-DC4282P-CODEC_User_Guide.pdf
+- C7: https://azcus.digikey.com/en/products/detail/asahi-kasei-microdevices-akm/AK4558EN/5322945
 
 All were read as extracts, not whole datasheets.

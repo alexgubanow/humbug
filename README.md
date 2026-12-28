@@ -1,4 +1,4 @@
-# ampermint
+# Humbug
 
 A pocket Nutube 6P1 headphone amp, guitar practice amp and USB audio interface in an Altoids tin.
 
@@ -20,7 +20,7 @@ There are no knobs. The computer sets the USB volume and the guitar sets its own
 ## Planned design
 
 - **USB audio:** CH32V307RCT6 with its built-in high-speed PHY, USB Audio Class 2.0, asynchronous
-- **Codec:** TAC5212, target 24-bit / 192 kHz in both directions
+- **Codec:** TAC5212, target 24-bit / 96 kHz in both directions
 - **Clocks:** one 24.576 MHz audio oscillator, codec as clock master
 - **Tube stage:** Korg Nutube 6P1, floating on soft supports with flexible wires
 - **Guitar input:** 6.35 mm jack, 1 MΩ, OPA1677 buffer
@@ -41,7 +41,7 @@ Standard Altoids tin. The base measures 93.5 x 58.5 x 20.6 mm outside. The lid s
 The full design, sources and open questions are in [docs/design.md](docs/design.md). The main ones:
 
 - Which 6.35 mm jack to use
-- USB Audio Class 2.0 in both directions at 192 kHz on the CH32V307RCT6
+- USB Audio Class 2.0 in both directions at 96 kHz on the CH32V307RCT6
 - Noise of the 30 V Nutube supply
 
 ## Layout

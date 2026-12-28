@@ -1,6 +1,6 @@
 (footprint "Nutube_6P1_floating"
 	(version 20260206)
-	(generator "ampermint")
+	(generator "humbug")
 	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "Korg Nutube 6P1 45x16x5.6, floating 5 mm above the board on soft end supports, connected by thin wires. Courtyards: end supports and wire pads. Parts up to 3 mm allowed below")

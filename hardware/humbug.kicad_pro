@@ -614,7 +614,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "ampermint.kicad_pro",
+    "filename": "humbug.kicad_pro",
     "version": 4
   },
   "net_settings": {
@@ -815,8 +815,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "ampermint.kicad_sch",
-        "name": "ampermint",
+        "filename": "humbug.kicad_sch",
+        "name": "humbug",
         "uuid": "6c407cb8-6d35-40f1-9b66-ab9d303d6b4a"
       }
     ],
@@ -826,7 +826,7 @@
   "sheets": [
     [
       "6c407cb8-6d35-40f1-9b66-ab9d303d6b4a",
-      "ampermint"
+      "humbug"
     ]
   ],
   "text_variables": {},

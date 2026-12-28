@@ -1,4 +1,4 @@
 (fp_lib_table
   (version 7)
-  (lib (name "ampermint")(type "KiCad")(uri "${KIPRJMOD}/ampermint.pretty")(options "")(descr "ampermint project footprints"))
+  (lib (name "humbug")(type "KiCad")(uri "${KIPRJMOD}/humbug.pretty")(options "")(descr "Humbug project footprints"))
 )

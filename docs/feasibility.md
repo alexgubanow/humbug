@@ -1,10 +1,10 @@
-# Feasibility: does ampermint fit in the tin?
+# Feasibility: does Humbug fit in the tin?
 
 2026-12-28. Placement study only: no schematic, no routing. Marks as in `design.md`. Parts and sources are in `docs/parts-fit.md`.
 
 ## Verdict: fits, with the lid ground away at the two jacks
 
-Layout: `hardware/ampermint.kicad_pcb`. USB-C on the left wall, two 6.35 mm jacks on the right wall, the Nutube across the middle, no knobs. The jack is not chosen yet, so the HOOYA PJ-603 stands in for both.
+Layout: `hardware/humbug.kicad_pcb`. USB-C on the left wall, two 6.35 mm jacks on the right wall, the Nutube across the middle, no knobs. The jack is not chosen yet, so the HOOYA PJ-603 stands in for both.
 
 - Both jacks bolt to the tin and connect with short wires. The board ends in a straight edge just behind them, 0.3 mm from the jack bodies
 - With the PJ-603, the lid needs two notches of about 9.5 x 1.3 mm, one per nut, plus some clearance. This is accepted

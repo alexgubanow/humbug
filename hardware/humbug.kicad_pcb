@@ -85,7 +85,7 @@
 			(outputdirectory "")
 		)
 	)
-	(footprint "ampermint:Fit_Block_10x8"
+	(footprint "humbug:Fit_Block_10x8"
 		(layer "F.Cu")
 		(uuid "00326985-167c-4b93-bcce-9ee666a689d8")
 		(transform
@@ -186,7 +186,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_9p2x9p5"
+	(footprint "humbug:Fit_Block_9p2x9p5"
 		(layer "F.Cu")
 		(uuid "01fcd866-6137-4082-a195-7a0b7fc1d5e3")
 		(transform
@@ -287,7 +287,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_14x12"
+	(footprint "humbug:Fit_Block_14x12"
 		(layer "F.Cu")
 		(uuid "03690632-0e0a-41cf-8539-9d901a9b5556")
 		(transform
@@ -388,7 +388,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:SOT-23-5"
+	(footprint "humbug:SOT-23-5"
 		(layer "F.Cu")
 		(uuid "111be396-6dab-4bf8-8c1e-dc83f369da05")
 		(transform
@@ -769,7 +769,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_6p6x7"
+	(footprint "humbug:Fit_Block_6p6x7"
 		(layer "F.Cu")
 		(uuid "14be8bd6-e2ce-4878-82dc-14997af04ed7")
 		(transform
@@ -870,7 +870,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:SOT-23-5"
+	(footprint "humbug:SOT-23-5"
 		(layer "F.Cu")
 		(uuid "171140de-9fc2-422d-87d1-acd8ddcd98fb")
 		(transform
@@ -1251,7 +1251,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:SOT-23-5"
+	(footprint "humbug:SOT-23-5"
 		(layer "F.Cu")
 		(uuid "1a549958-7e90-4b09-9d3d-1de83241e564")
 		(transform
@@ -1632,7 +1632,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Texas_RTE_WQFN-16-1EP_3x3mm_P0.5mm_EP1.2x0.8mm"
+	(footprint "humbug:Texas_RTE_WQFN-16-1EP_3x3mm_P0.5mm_EP1.2x0.8mm"
 		(layer "F.Cu")
 		(uuid "1e0490b3-9521-479d-aa71-be1a74ab591c")
 		(transform
@@ -2176,7 +2176,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:MountingHole_2.2mm_M2"
+	(footprint "humbug:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "2765169d-1b99-419c-9a18-17e902315383")
 		(transform
@@ -2286,7 +2286,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "ampermint:MSOP-10_3x3mm_P0.5mm"
+	(footprint "humbug:MSOP-10_3x3mm_P0.5mm"
 		(layer "F.Cu")
 		(uuid "3a24a9d7-a0e4-4b3c-bf57-e37b144c28c5")
 		(transform
@@ -2652,7 +2652,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:MSOP-10_3x3mm_P0.5mm"
+	(footprint "humbug:MSOP-10_3x3mm_P0.5mm"
 		(layer "F.Cu")
 		(uuid "3ff90d8a-07a9-4481-9c7e-62f0bf46b3e0")
 		(transform
@@ -3018,7 +3018,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:SOT-23-5"
+	(footprint "humbug:SOT-23-5"
 		(layer "F.Cu")
 		(uuid "42f8e254-48f4-46ab-9fb6-ef5eabf19c34")
 		(transform
@@ -3399,7 +3399,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:MountingHole_2.2mm_M2"
+	(footprint "humbug:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "471d07e1-adff-4e5a-a613-161da4561e87")
 		(transform
@@ -3509,7 +3509,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "ampermint:Fit_Block_8x10"
+	(footprint "humbug:Fit_Block_8x10"
 		(layer "F.Cu")
 		(uuid "49ff7820-9b98-4a2c-8d91-9bd72810a513")
 		(transform
@@ -3610,7 +3610,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:MountingHole_2.2mm_M2"
+	(footprint "humbug:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "4db3321f-8ae8-4274-aee5-300d745ee97a")
 		(transform
@@ -3720,7 +3720,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "ampermint:Fit_Jack635_HOOYA_PJ-603"
+	(footprint "humbug:Fit_Jack635_HOOYA_PJ-603"
 		(layer "F.Cu")
 		(uuid "5387d7e9-dfd5-467e-9702-bfae5aa0d611")
 		(transform
@@ -3821,7 +3821,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_10x8"
+	(footprint "humbug:Fit_Block_10x8"
 		(layer "F.Cu")
 		(uuid "5fdca215-cfba-44cf-adf2-b3c3ca43717f")
 		(transform
@@ -3922,7 +3922,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:VSSOP-8_3x3mm_P0.65mm"
+	(footprint "humbug:VSSOP-8_3x3mm_P0.65mm"
 		(layer "F.Cu")
 		(uuid "6264c7bf-47d7-4f14-b90e-4c369d840c32")
 		(transform
@@ -4274,7 +4274,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Nutube_6P1_floating"
+	(footprint "humbug:Fit_Nutube_6P1_floating"
 		(layer "F.Cu")
 		(uuid "7741b03b-82e6-46e0-8a73-dba85debfe0e")
 		(transform
@@ -4441,7 +4441,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
+	(footprint "humbug:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
 		(layer "F.Cu")
 		(uuid "786ab12c-c816-48da-b881-23b5324e727f")
 		(transform
@@ -4754,7 +4754,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:VSSOP-8_3x3mm_P0.65mm"
+	(footprint "humbug:VSSOP-8_3x3mm_P0.65mm"
 		(layer "F.Cu")
 		(uuid "80e192d1-869b-4a19-9499-2aaff192b5ee")
 		(transform
@@ -5106,7 +5106,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_7p2x7p8"
+	(footprint "humbug:Fit_Block_7p2x7p8"
 		(layer "F.Cu")
 		(uuid "880fc4eb-3f80-4a72-a432-997c00b820de")
 		(transform
@@ -5207,7 +5207,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Jack635_HOOYA_PJ-603"
+	(footprint "humbug:Fit_Jack635_HOOYA_PJ-603"
 		(layer "F.Cu")
 		(uuid "910feb0a-29f3-4d03-bdf5-879802e3a7f3")
 		(transform
@@ -5308,7 +5308,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:LQFP-64_10x10mm_P0.5mm"
+	(footprint "humbug:LQFP-64_10x10mm_P0.5mm"
 		(layer "F.Cu")
 		(uuid "911b567f-48b6-4d3b-a95b-0f8477db18ef")
 		(transform
@@ -6152,7 +6152,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:SOT-23-5"
+	(footprint "humbug:SOT-23-5"
 		(layer "F.Cu")
 		(uuid "92e523f8-b940-4273-b3a4-ce9e2027cd76")
 		(transform
@@ -6533,7 +6533,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:L_Bourns-SRN4018"
+	(footprint "humbug:L_Bourns-SRN4018"
 		(layer "F.Cu")
 		(uuid "9ce73439-4475-4ce4-b6b7-fea043ff89e4")
 		(transform
@@ -6789,7 +6789,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_8x10"
+	(footprint "humbug:Fit_Block_8x10"
 		(layer "F.Cu")
 		(uuid "ac5466db-a874-48c7-8119-0469aff6cf9e")
 		(transform
@@ -6890,7 +6890,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:L_Bourns-SRN4018"
+	(footprint "humbug:L_Bourns-SRN4018"
 		(layer "F.Cu")
 		(uuid "c6054b4a-70e9-45f2-90f9-ed258dbbb719")
 		(transform
@@ -7146,7 +7146,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:VSSOP-8_3x3mm_P0.65mm"
+	(footprint "humbug:VSSOP-8_3x3mm_P0.65mm"
 		(layer "F.Cu")
 		(uuid "e23b0979-4994-4cf5-8782-b793383543d4")
 		(transform
@@ -7498,7 +7498,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:MountingHole_2.2mm_M2"
+	(footprint "humbug:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "f416ad7d-19b1-4ac7-88d1-9a8b452b6d49")
 		(transform
@@ -7608,7 +7608,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "ampermint:Fit_Block_6x10p6"
+	(footprint "humbug:Fit_Block_6x10p6"
 		(layer "F.Cu")
 		(uuid "fb0a62d3-15a8-4eb9-ac69-ffdd99c5e97d")
 		(transform
@@ -7709,7 +7709,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:VSSOP-8_3x3mm_P0.65mm"
+	(footprint "humbug:VSSOP-8_3x3mm_P0.65mm"
 		(layer "F.Cu")
 		(uuid "fc77a115-dba8-4e60-ae67-a56b4732bee2")
 		(transform
@@ -8061,7 +8061,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_5p8x13"
+	(footprint "humbug:Fit_Block_5p8x13"
 		(layer "F.Cu")
 		(uuid "fc818bf0-af1d-458b-8bfb-71239d3d9a04")
 		(transform
@@ -8162,7 +8162,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_7p2x7p8"
+	(footprint "humbug:Fit_Block_7p2x7p8"
 		(layer "B.Cu")
 		(uuid "1274a670-57be-4be5-93ff-87971fcad970")
 		(transform
@@ -8265,7 +8265,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Oscillator_SMD_Kyocera_KC2520Z-4Pin_2.5x2.0mm"
+	(footprint "humbug:Oscillator_SMD_Kyocera_KC2520Z-4Pin_2.5x2.0mm"
 		(layer "B.Cu")
 		(uuid "2c0c2c8f-39b4-4340-8999-686c295e981c")
 		(transform
@@ -8495,7 +8495,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_12x10"
+	(footprint "humbug:Fit_Block_12x10"
 		(layer "B.Cu")
 		(uuid "36e6102c-e722-4010-806b-32216c71f155")
 		(transform
@@ -8598,7 +8598,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_12x8"
+	(footprint "humbug:Fit_Block_12x8"
 		(layer "B.Cu")
 		(uuid "57e6d848-967a-4d9d-a940-eab69f627236")
 		(transform
@@ -8701,7 +8701,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:TSSOP-28_4.4x9.7mm_P0.65mm"
+	(footprint "humbug:TSSOP-28_4.4x9.7mm_P0.65mm"
 		(layer "B.Cu")
 		(uuid "7ac09f6c-737a-4d90-8637-4bcdf9fd3713")
 		(transform
@@ -9195,7 +9195,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_3p6x4p5"
+	(footprint "humbug:Fit_Block_3p6x4p5"
 		(layer "B.Cu")
 		(uuid "85d00506-077d-4580-9a81-a85635ff8d41")
 		(transform
@@ -9298,7 +9298,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Oscillator_SMD_Kyocera_KC2520Z-4Pin_2.5x2.0mm"
+	(footprint "humbug:Oscillator_SMD_Kyocera_KC2520Z-4Pin_2.5x2.0mm"
 		(layer "B.Cu")
 		(uuid "96f79d90-463d-4671-9ca4-c997b55ad8bd")
 		(transform
@@ -9528,7 +9528,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:VSSOP-8_3x3mm_P0.65mm"
+	(footprint "humbug:VSSOP-8_3x3mm_P0.65mm"
 		(layer "B.Cu")
 		(uuid "9d387fa1-7142-4816-968c-f86f0205aec7")
 		(transform
@@ -9884,7 +9884,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_6p4x7"
+	(footprint "humbug:Fit_Block_6p4x7"
 		(layer "B.Cu")
 		(uuid "9d664ec6-bc00-4772-933f-eadd2b934966")
 		(transform
@@ -9987,7 +9987,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:Fit_Block_14x5"
+	(footprint "humbug:Fit_Block_14x5"
 		(layer "B.Cu")
 		(uuid "c9f227a9-decd-43c0-8e0a-f42f4a5cc072")
 		(transform
@@ -10090,7 +10090,7 @@
 			)
 		)
 	)
-	(footprint "ampermint:VSSOP-8_3x3mm_P0.65mm"
+	(footprint "humbug:VSSOP-8_3x3mm_P0.65mm"
 		(layer "B.Cu")
 		(uuid "ddf80986-0001-48ea-865e-fa68ca13d4a3")
 		(transform

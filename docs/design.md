@@ -1,4 +1,4 @@
-# ampermint design
+# Humbug design
 
 Source of truth for the project. Every fact is marked:
 
@@ -17,7 +17,7 @@ A closed Altoids tin that works as a headphone amp, a guitar practice amp and a 
 - USB-C carries power and audio in both directions
 - Must work as a plain amp from a charger, with no USB host
 - Hosts: Windows, macOS, Linux, Android and USB-C iPhones, no custom driver
-- Audio target: 24-bit / 192 kHz, stereo out and stereo in
+- Audio target: 24-bit at 44.1, 48 and 96 kHz, stereo out and stereo in. 192 kHz is not a target: it would exceed the I2S rating of the USB chip, and the tube and the headphones cannot show a difference
 
 ## 2. Modes [D]
 
@@ -80,9 +80,9 @@ USB <-> CH32V307 <-> TAC5212 DAC+                    |            ^
 
 ## 5a. Drive box, separate project [D]
 
-- Guitar -> drive box -> ampermint. Any good classic circuit, not based on the Nutube. A normal pedal works in its place
+- Guitar -> drive box -> Humbug. Any good classic circuit, not based on the Nutube. A normal pedal works in its place
 - It has its own drive and level controls, so full drive works at low volume
-- Own 9 V supply: battery or a standard 9 V pedal supply. No USB-C and no power from ampermint
+- Own 9 V supply: battery or a standard 9 V pedal supply. No USB-C and no power from Humbug
 - Stereo input jack, so the battery is connected only while the guitar is plugged in
 
 ## 6. USB bridge: CH32V307RCT6 [D]
@@ -107,12 +107,12 @@ Chosen over the CH32V305RBT6 for its RAM. The CH32V305RBT6 (LCSC C5187529, 128 K
 
 - The I2S mode register offers slave transmit, slave receive, master transmit or master receive, one role per port [S2]. **Plan on two ports:** I2S2 for one direction and I2S3 for the other, both slaves on the same LRCK and SCLK
 - None of the pins above clash with each other
-- **The I2S clock is rated for 8 MHz at most, and 192 kHz with 32-bit slots needs 12.288 MHz** [S1, table 4-29]. Up to 96 kHz is within the rating. The sheet is wired so that SPI2, rated for 72 MHz, can take over, see `docs/usb.md`
+- **The I2S clock is rated for 8 MHz at most, and 192 kHz with 32-bit slots needs 12.288 MHz** [S1, table 4-29]. The 96 kHz target needs 6.144 MHz, which is within the rating. The sheet is still wired so that SPI2, rated for 72 MHz, can take over, see `docs/usb.md`
 - Drawn in `hardware/usb.kicad_sch`. Pins, values, reasons and open points are in `docs/usb.md`
 - 16, 24 and 32-bit data lengths are supported [S2]
 - Crystal: 8 MHz [D]. The USB PHY accepts 3, 4, 5 or 8 MHz [S2, RCC_CFGR2]
 
-RAM budget at 192 kHz, stereo, 4-byte slots: 1,536 bytes per ms each way. Two 4 ms rings take about 12 KB, plus under 1 KB for packets.
+RAM budget at 96 kHz, stereo, 4-byte slots: 768 bytes per ms each way. Two 4 ms rings take about 6 KB, plus under 1 KB for packets.
 
 ### Evidence that this works
 
@@ -131,7 +131,7 @@ Firmware language is not decided. Rust with `ch32-hal` is the proposal; C is the
 
 ## 7. Codec: TAC5212 [D]
 
-Texas Instruments TAC5212IRGER, 24-pin VQFN, 4 x 4 mm, with a thermal pad that is its ground [S5]. It replaced the CS4272, which is obsolete. Stock is thin and the lead time is 26 weeks, so buy early: LCSC C44853694 had 144 and Mouser 29 in December 2026.
+Texas Instruments TAC5212IRGER, 24-pin VQFN, 4 x 4 mm, with a thermal pad that is its ground [S5]. It replaced the CS4272, which is obsolete. Stock is thin and the lead time is 26 weeks, so buy early: on 28 December 2026 LCSC C44853694 had none in its own stock, but listed 13,544 sourced from Texas Instruments, 14 to 17 business days, USD 9.06 for one.
 
 | Supply | Range | Typical current [S5] |
 |---|---|---|
@@ -220,7 +220,7 @@ Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, 
 2. Does the board go in with the jacks fitted (USB-C end first), and does a USB-C plug latch fully?
 3. Tube support: which material and shape?
 4. Measure the 30 V boost noise on the prototype, see `docs/power.md`
-5. UAC2 in both directions at 192 kHz on the CH32V307RCT6, above its I2S clock rating, then on an iPhone
+5. UAC2 in both directions at 96 kHz on the CH32V307RCT6, then on an iPhone
 
 If it does not fit, try in this order: a smaller jack, a second small board for the wall parts, then a bigger tin.
 

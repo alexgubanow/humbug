@@ -1,4 +1,4 @@
-# ampermint
+# Humbug
 
 Nutube 6P1 headphone amp, guitar practice amp and USB audio interface in an Altoids tin. Read `docs/design.md` before any design work. It is the source of truth.
 

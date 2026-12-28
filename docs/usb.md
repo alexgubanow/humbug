@@ -2,7 +2,9 @@
 
 Schematic: `hardware/usb.kicad_sch`, 2026-12-28. Marks as in `docs/design.md`.
 
-## Main risk: 192 kHz is above the I2S rating
+## I2S clock: 96 kHz is within the rating, 192 kHz is not
+
+The target is 24-bit / 96 kHz, 6.144 MHz. The rest of this section explains why 192 kHz was dropped as a target.
 
 The datasheet limits the I2S clock to **8 MHz**, as master and as slave [U1, table 4-29].
 
@@ -17,7 +19,7 @@ The datasheet limits the I2S clock to **8 MHz**, as master and as slave [U1, tab
 - **WCH contradicts itself** [U2]: section 20.1.2 gives 8 to 562.2 kHz as the I2S sampling range, and even with 16-bit slots 562.2 kHz needs 18 MHz. The clock section, 20.3.3, lists only 8 to 96 kHz, which fits the 8 MHz in the datasheet
 - The clock formulas in that section are for master mode. The chip is a slave here, so it uses no divider and takes BCLK and FSYNC from the codec [U2, section 20.3.5]
 - S4 states 32-bit stereo up to 384 kHz. With 32-bit slots that is 24.576 MHz, three times the rating
-- Projects S3 and S4 in `docs/design.md` report 192 kHz and more on this chip, so it probably works, but WCH does not promise it. Test this first on the prototype
+- Projects S3 and S4 in `docs/design.md` report 192 kHz and more on this chip, so it probably works, but WCH does not promise it
 - **Fallback in the wiring, no extra parts:** the same block in SPI mode is rated for 72 MHz as slave [U1, table 4-28]. PB14 (SPI2_MISO) is therefore also connected to I2S_DIN. SPI2 alone can then receive on PB15 and send on PB14. Firmware must align the words to FSYNC itself, because SPI has no word clock [E]
 - Only one of PB5 and PB14 may drive I2S_DIN. The other stays an input
 
@@ -77,7 +79,7 @@ Free: PA0 to PA12, PB0, PB1, PB4, PB8, PB9, PC0, PC7, PC8, PC10 to PC12, PC13 to
 
 ## Open
 
-- 192 kHz in both directions, see above
+- 96 kHz in both directions: test on the prototype
 - First flash over USB: the built-in bootloader works over PB6 and PB7, the pins on our USB-C socket, with BOOT0 high and BOOT1 low [U4]. WCH does not say which crystal it expects, so test it. The SWD pins work either way
 - Later updates: a small bootloader of our own in flash, entered by a USB command. Not chosen or written yet
 - No TME number found for the CH32V307RCT6, the crystal and the LED
