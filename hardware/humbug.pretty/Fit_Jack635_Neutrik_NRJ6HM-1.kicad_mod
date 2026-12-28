@@ -1,0 +1,97 @@
+(footprint "Fit_Jack635_Neutrik_NRJ6HM-1"
+	(version 20260206)
+	(generator "humbug")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Neutrik NRJ6HM-1 body envelope, hangs on the tin wall, wired, pins up. Drawing ST-NRJ6HM-1: 24.8 x 15.75 x 12.7, axis 1.655 above the board top. Rear cap shape estimated")
+	(property "Reference" "REF**"
+		(at -12.4 1.4 0)
+		(layer "F.SilkS")
+		(uuid "8448a6a5-5a9f-5098-aeb8-7865780685c6")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "Fit_Jack635_Neutrik_NRJ6HM-1"
+		(at -12.4 2.7 0)
+		(layer "F.Fab")
+		(uuid "5a89f784-545a-595a-8439-b4ddf5b8c024")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(fp_rect
+		(start -24.8 -6.43)
+		(end 0 9.32)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "9f40fe80-dd6b-5795-92a9-5dba6936c0c0")
+	)
+	(fp_rect
+		(start -24.8 -6.43)
+		(end 0 9.32)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "B.CrtYd")
+		(uuid "1696b1e5-af8b-5359-a4a9-68ccfdcb1ed0")
+	)
+	(fp_rect
+		(start -24.8 -6.43)
+		(end 0 9.32)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "239e6fa7-d220-5f17-9fa8-5aa12dc0dd50")
+	)
+	(fp_rect
+		(start 0 -4.77)
+		(end 8.2 4.77)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "5da520eb-43d3-5b3f-9b40-f5b777c34d14")
+	)
+	(fp_rect
+		(start 5.7 -7.33)
+		(end 8.2 7.33)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ed551a25-a016-5b9c-a4b4-538b8b6e2c90")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dshapes/Fit_Jack635_Neutrik_NRJ6HM-1.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
