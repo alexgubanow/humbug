@@ -61,7 +61,7 @@ Mechanical rules:
 ```
 guitar -> JFET buffer (1 Mohm) -+
  (or drive box)                 +-> mode switch -> Nutube -> level trim / mix -> headphone amp -> phones
-USB <-> CH32V305 <-> TAC5212 DAC+                    |            ^
+USB <-> CH32V307 <-> TAC5212 DAC+                    |            ^
                          |                           |            |
                          +--- backing track, clean --|------------+
                          ADC <--- guitar after tube -+
@@ -85,13 +85,15 @@ USB <-> CH32V305 <-> TAC5212 DAC+                    |            ^
 - Own 9 V supply: battery or a standard 9 V pedal supply. No USB-C and no power from ampermint
 - Stereo input jack, so the battery is connected only while the guitar is plugged in
 
-## 6. USB bridge: CH32V305RBT6 [D]
+## 6. USB bridge: CH32V307RCT6 [D]
+
+Chosen over the CH32V305RBT6 for its RAM. The CH32V305RBT6 (LCSC C5187529, 128 KB flash, 32 KB SRAM) is the backup: same package, same 64 pins [S1, section 3.1].
 
 | Item | Value |
 |---|---|
 | Package | LQFP-64M, 10 x 10 mm body, 0.5 mm pitch [S1] |
-| LCSC | C5187529 |
-| Memory | 128 KB flash, 32 KB SRAM [S1] |
+| LCSC | C2988083 |
+| Memory | 256 KB flash, 64 KB SRAM by default, can be set to 192 KB flash, 128 KB SRAM [S1] |
 | Supply | 2.4 to 3.6 V [S1] |
 | USB | High-speed 480 Mbps with built-in PHY [S1] |
 | I2S | Two ports, shared with SPI2 and SPI3 [S1] |
@@ -115,7 +117,7 @@ RAM budget at 192 kHz, stereo, 4-byte slots: 1,536 bytes per ms each way. Two 4 
 - `ch32-hal` (Rust) pull request 229 adds isochronous endpoints on the high-speed port. It reports UAC2 tested at 44.1 to 192 kHz in both directions on a CH32V307 [S3]
 - `ImLaPiGe/CH32V307-USBHS-Audio` (C) does asynchronous playback to an I2S DAC plus an I2S ADC, at 48 / 96 / 192 / 384 kHz [S4]
 
-Both use the CH32V307, which has more RAM. Neither has been run on the 32 KB CH32V305RBT6 by us, and iPhone support is untested [O].
+Both use the CH32V307. We have not run either yet, and iPhone support is untested [O].
 
 Firmware language is not decided. Rust with `ch32-hal` is the proposal; C is the fallback.
 
@@ -138,13 +140,17 @@ Pins [S5]: 1 DREG, 2 BCLK, 3 FSYNC, 4 DOUT, 5 DIN, 6 IOVDD, 7 SCL, 8 SDA, 9 GPIO
 
 - Dynamic range 119 dB ADC and 120 dB DAC, both differential [S9]
 - Full scale: 2 Vrms differential or 1 Vrms single-ended, for inputs and outputs [S9]
-- VREF needs at least 1 uF to ground [S5]. Capacitors for AVDD, IOVDD and DREG: read the application section [O]
+- Drawn in `hardware/codec.kicad_sch`. Values, reasons, pin checks and open points are in `docs/codec.md`
+- Inputs and outputs are single-ended, so the codec needs no op-amps to convert signals
+- 10 uF + 0.1 uF each on AVDD, IOVDD and DREG, 1 uF on VREF [S5]
+- The package has four extra ground pads in the corners, A1 to A4 (RGE0024R) [S5]
 
 ### Clocking
 
 - The codec is clock master [D]. The master clock goes into a GPIO or GPI1 pin, 36.864 MHz at most [S5]
-- Two oscillators, 24.576 MHz and 22.5792 MHz, selected by firmware [D]. One 24.576 MHz oscillator could serve both families through the PLL [S10]. Proposed, decide on the codec sheet [O]
-- Control over I2C
+- One 24.576 MHz oscillator into GPI1. The PLL makes both the 48 kHz and 44.1 kHz families from it [S5, S10]
+- The oscillator stays off until the firmware enables it with CLK_EN
+- Control over I2C, address 0x50 [S5]
 
 ## 8. Nutube 6P1 [D]
 
@@ -182,7 +188,7 @@ Pins [S7]: 1-2 F1, 4 G1, 7 A1, 8 GND, 9 F2, 10 A2, 14 G2, 16-17 F3. The others h
 - Nutube stage based on the Korg application notes and the Korg HA-S reference design published on RS DesignSpark
 - Mode switching with low-distortion analog switches
 - Simple tone control for guitar mode
-- DAC and ADC connections. The TAC5212 also works single-ended, so this may need no op-amps
+- Four single-ended DAC outputs, two for the tube and two for the clean backing track. This may replace a mode switch. Output coupling and about 17 to 27 dB of attenuation in front of the tube belong here, see `docs/codec.md`
 - Op-amp supply: 3.3 V parts, or JFET followers from 30 V as in the Korg circuit
 - Headphone amp for loads from about 32 ohm. Reference headphones: Audio-Technica ATH-M50xBT, 38 ohm, 99 dB/mW, wired
 
@@ -203,13 +209,13 @@ Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, 
 3. Tube support: which material and shape?
 4. Measure the 30 V boost noise on the prototype, see `docs/power.md`
 5. USB high-speed crystal frequency
-6. UAC2 in both directions on the 32 KB CH32V305RBT6, then on an iPhone
+6. UAC2 in both directions at 192 kHz on the CH32V307RCT6, then on an iPhone
 
 If it does not fit, try in this order: a smaller jack, a second small board for the wall parts, then a bigger tin.
 
 ## 13. Dropped ideas
 
-Encoder, level pot, built-in drive mode, 3.5 mm headphone jack, battery (AAA or LiPo), aux jack, line out, OLED, lid window, VFD power light, XMOS, FPGA, STM32F723 (out of stock), CH32V307 (out of stock), one-chip USB codecs (full speed only), second USB-C port to power the drive box (classic circuits run on 9 V)
+Encoder, level pot, built-in drive mode, 3.5 mm headphone jack, battery (AAA or LiPo), aux jack, line out, OLED, lid window, VFD power light, XMOS, FPGA, STM32F723 (out of stock), one-chip USB codecs (full speed only), second USB-C port to power the drive box (classic circuits run on 9 V)
 
 ## 14. Sources
 

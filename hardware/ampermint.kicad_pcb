@@ -5329,7 +5329,7 @@
 				)
 			)
 		)
-		(property "Value" "CH32V305RBT6"
+		(property "Value" "CH32V307RCT6"
 			(at 0 7.4 0)
 			(layer "F.Fab")
 			(uuid "813e52e5-5df1-4066-b782-1589752e7a15")

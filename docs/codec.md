@@ -1,0 +1,79 @@
+# Codec section
+
+Schematic: `hardware/codec.kicad_sch`, 2026-12-28. Marks as in `docs/design.md`.
+
+## Choices
+
+- **One 24.576 MHz oscillator.** As clock master the TAC5212 makes both the 48 kHz and the 44.1 kHz families from it through its PLL [C1, C2]. Its register accepts only 12, 12.288, 13, 16, 19.2, 19.68, 24 or 24.576 MHz in this mode [C1], so 22.5792 MHz is not even on the list
+- **Single-ended inputs and outputs.** Differential is better on paper, but every channel would need an op-amp to convert it, and the tube limits the result anyway: about 0.04% THD+N at best, which is -68 dB, see `docs/power.md`
+
+| TAC5212 at 3.3 V [C1] | Differential | Single-ended |
+|---|---|---|
+| ADC dynamic range, AC-coupled | 119 dB | 110 dB |
+| ADC THD+N, AC-coupled, -1 dBFS | -98 dB | -96 dB |
+| DAC dynamic range | 120 dB | 111 dB |
+| DAC THD+N | -104 dB | -94 dB, headphone load |
+| Full scale | 2 Vrms | 1 Vrms |
+
+- **Separate outputs for the tube and the clean path.** Each output pin can be an independent single-ended output with its own volume [C1]. OUT1P and OUT2P feed the tube, OUT1M and OUT2M carry the clean backing track. This may save the analog switch for playback. Decide on the analog sheet [O]
+- **Clock off until the firmware asks for it.** The digital inputs must not toggle while the supplies come up [C1]. R10 holds the oscillator in standby, and CLK_EN starts it
+
+## 192 kHz
+
+Stereo in plus stereo out at 192 kHz works in TI's own measurements [C4, table 2-2]: two channels, ADC and DAC both on, PLL on, 32-bit words, BCLK at 64 x FSYNC. Single-ended line out with linear phase filters gave 110.6 dB DAC dynamic range and 25.1 mA from 3.3 V.
+
+- The biquad filters were off in that test, so the firmware must turn them off: ADC_DSP_BQ_CFG = 0 and DAC_DSP_BQ_CFG = 0 [C1]. The design does not need them
+- BCLK is 12.288 MHz
+
+## Values
+
+| Pin | Capacitors | Source |
+|---|---|---|
+| AVDD | 10 uF + 0.1 uF | C1, figure 9-1 |
+| IOVDD | 10 uF + 0.1 uF | C1, figure 9-1 |
+| DREG | 10 uF + 0.1 uF | C1, figure 9-1 |
+| VREF | 1 uF, which is also the minimum | C1, figure 9-1 and section 7.3.5 |
+| MICBIAS | none, not used and off by default | C1, section 7.3.6 |
+
+- C23 to C26 are 2.2 uF. With the 5.5k input impedance the corner is 13 Hz, with 11k it is 6.6 Hz. INxM must reach ground through its own capacitor when AC-coupled [C1]. Above 1 uF the quick-charge time (INCAP_QCHG) must be raised [C1]
+- R8 and R9 are 5.1k, the value already used on the power sheet. At 400 kHz the bus may have about 69 pF. The 1k in TI's figure would draw 3.3 mA, over the 3 mA the pin is rated for in fast mode [C1]
+- C27 is 0.1 uF. Kyocera asks for a 0.01 uF high-frequency capacitor next to the oscillator [C3]
+- R10 is 5.1k. Kyocera does not give the strength of the pull-up inside the oscillator, so measure that pin 1 stays below 1 V [E]
+- Oscillator edges are 2.5 ns at most at 3.3 V [C3]. The codec needs less than 5 ns [C1]
+- ADDR to ground gives I2C address 0x50, 7-bit [C1]
+- DAC full scale is 1 Vrms or +2.2 dBu, so the analog sheet must take off about 17 to 27 dB in front of the tube
+
+## Firmware
+
+- Order: supplies up, wait 2 ms, CLK_EN high, wait 5 ms for the oscillator [C3], then configure over I2C
+- Clock input on GPI1: GPI1_CFG = 1, CCLK_SEL = 3, CCLK_FREQ_SEL = 7, CLK_SRC_SEL = 4, PASI_CNT_CFG = 1, FS_MODE = 0 for 48 kHz and 1 for 44.1 kHz [C1, C2]
+- The codec allows a BCLK of up to 24.576 MHz as master [C1]
+- DAC volume is 0 dB after reset, 0 is mute, 1 is -100 dB, 201 is 0 dB [C1]
+
+## Pins and footprint checked
+
+- All 24 pins, the four corner pads and the thermal pad against C1, table 5-1
+- **The package is RGE0024R, which has four extra ground pads in the corners, A1 to A4.** KiCad has only the versions without them, so the footprint in `hardware/ampermint.pretty` is drawn from C1, PDF pages 243 to 245
+- KC2520Z: 1 standby, 2 GND, 3 output, 4 VCC [C3]
+
+## Sourcing
+
+- Oscillator KC2520Z24.5760C1KX00: Farnell UK stock 629, order code 4293681. No LCSC or TME number found, so both fields are empty
+- TAC5212IRGER: no TME number found
+- Capacitors and resistors: LCSC and TME numbers are filled in
+
+## Open
+
+- TI measured 192 kHz with an external bit clock. Confirm it on the prototype with the codec as clock master
+- Four DAC outputs at once at 192 kHz are not confirmed. The design uses two at a time
+- Jitter and noise at 44.1 kHz from the 24.576 MHz clock: measure on the prototype
+- The 10 uF capacitors behind the two LDOs add to the plug-in charge, see the USB point in `docs/power.md`
+
+## Sources
+
+- C1: TAC5212 datasheet SLASF23A, https://www.ti.com/lit/ds/symlink/tac5212.pdf
+- C2: TI application note SLAAEG6A, sections 3.3 and 3.4, https://www.ti.com/lit/an/slaaeg6a/slaaeg6a.pdf
+- C3: Kyocera KC2520Z C1KX00 specification, 25 MHz version, https://ele.kyocera.com/assets/products/crystal-device/specification/KC2520Z25.0000C1KX00_e.pdf
+- C4: TI application note SBAA611, https://www.ti.com/lit/pdf/SBAA611
+
+All were read as extracts, not whole datasheets.

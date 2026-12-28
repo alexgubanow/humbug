@@ -1,6 +1,6 @@
 # Parts for the fit study
 
-Status, 2026-12-28. Board parts below are **candidates that prove the space**, not decisions. The result is in `docs/feasibility.md`. Since then the codec changed to the TAC5212 (4 x 4 mm, `docs/design.md`), and the power section now has one boost, one inductor and no 5 V LDO (`docs/power.md`).
+Status, 2026-12-28. Board parts below are **candidates that prove the space**, not decisions. The result is in `docs/feasibility.md`. Since then the codec changed to the TAC5212 (4 x 4 mm, `docs/design.md`), only the 24.576 MHz oscillator is left (`docs/codec.md`), and the power section now has one boost, one inductor and no 5 V LDO (`docs/power.md`).
 
 Marks: **[M]** measured by Alex, **[S]** read from a datasheet, **[E]** estimate or assumption, **[O]** open. All sizes in mm.
 
@@ -36,7 +36,7 @@ Marks: **[M]** measured by Alex, **[S]** read from a datasheet, **[E]** estimate
 
 | Item | MPN | Body or package, mm | Height | KiCad footprint | Source |
 |---|---|---|---|---|---|
-| USB bridge | CH32V305RBT6, LCSC C5187529 | 10 x 10, LQFP-64M | 1.6 [E] | LQFP-64_10x10mm_P0.5mm | [S10] |
+| USB bridge | CH32V307RCT6, LCSC C2988083 | 10 x 10, LQFP-64M | 1.6 [E] | LQFP-64_10x10mm_P0.5mm | [S10] |
 | Codec | CS4272-CZZ | 9.7 x 4.4, TSSOP-28 | 1.2 [E] | TSSOP-28_4.4x9.7mm | design.md S5 |
 | Oscillators, 24.576 and 22.5792 MHz | Kyocera KC2520Z series | 2.5 x 2.0 | 0.8 max | Kyocera_KC2520Z-4Pin | [S11] |
 | Boost, codec supply and anode, 2x | TPS61040DBVR | 2.9 x 2.8 with pins, SOT-23-5 | 1.45 [E] | SOT-23-5 | [S12] |
@@ -49,7 +49,7 @@ Marks: **[M]** measured by Alex, **[S]** read from a datasheet, **[E]** estimate
 
 - The KC2520Z series covers 0.5 to 170 MHz. Stock for the two audio frequencies is not confirmed [O]
 - The TMUX1136 runs from 5.5 V at most, so the signals it switches must stay inside that range [O]
-- TME numbers, and LCSC numbers other than the CH32V305, are not collected yet
+- TME numbers, and LCSC numbers other than the CH32V307, are not collected yet
 
 ## Holes in the tin
 
@@ -68,7 +68,7 @@ Back and front are the top and bottom edges of the board in KiCad. Do not drill 
 - S1: HOOYA PJ-603 datasheet, PDF page 4, https://www.lcsc.com/datasheet/C309272.pdf
 - S8: GCT USB4105 drawing, width, search extract only, https://www.farnell.com/cad/3307614.pdf
 - S9: Mouser USB4105 page, 3.31 profile, https://www.mouser.co.il/new/gct/gct-usb4105-usb2-connector
-- S10: https://www.lcsc.com/product-detail/C5187529.html
+- S10: https://www.lcsc.com/product-detail/C2988083.html
 - S11: https://ele.kyocera.com/en/product/crystal-device/clock_oscillatorsspxo/kc2520z/kc2520zc1kx00/
 - S12: https://www.ti.com/lit/gpn/TPS61040
 - S13: https://www.farnell.com/datasheets/1880803.pdf

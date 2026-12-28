@@ -8,7 +8,7 @@ Schematic: `hardware/power.kicad_sch`, 2026-12-28. Marks as in `docs/design.md`.
 |---|---|---|---|
 | VBUS | USB-C | | U17 clamp, input filter |
 | +5V | VBUS through FB1 | | both LDOs, boost |
-| +3V3 | +5V | U7 TPS7A2033 | CH32V305, codec IOVDD, clocks, LED |
+| +3V3 | +5V | U7 TPS7A2033 | CH32V307, codec IOVDD, clocks, LED |
 | +3.3VA | +5V | U6 TPS7A2033 | codec AVDD, Nutube filaments and grid bias, headphone amp |
 | VBOOST, 30.4 V | +5V | U3 TPS61170, 1.2 MHz | Q1 only |
 | +30VA, about 29 V [E] | VBOOST | Q1 with R7 and C14 as a filter | Nutube anodes and their buffers, 10 mA budget [E] |
