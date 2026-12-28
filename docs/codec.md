@@ -30,6 +30,36 @@ Compared again on 2026-12-28, for the 24-bit / 96 kHz target. Dynamic range is f
 
 The better DAC would not be heard: the clean path is limited to about 98 dB by the headphone amp stage at 1 Vrms, and the tube path to about 73 dB [E].
 
+## Tube return through the codec
+
+**Plan: test this first on the prototype** [E]. It needs no change to the schematic.
+
+```
+Hi-Fi:   USB -> OUT1P, OUT2P -> tube -> ADC -> loopback mixer -> OUT1M, OUT2M -> U15 -> phones
+Guitar:  guitar -> tube -> ADC -> loopback mixer -> OUT1M, OUT2M -> U15 -> phones
+                                       USB mixed in --^
+```
+
+- **Why:** the volume then acts after the tube, so tube noise drops together with the music. On the direct path it stays constant, 20 to 41 dB SPL in the ATH-M50xBT depending on the trimmers [E, calculated]
+- The loopback mixer can send either ADC channel to any of the four outputs, and mixes it with the USB signal [C1, C8]
+- TUBE_EN stays low, so the direct path through U11 is off. That path stays as the fallback
+- **Delay:** 0.14 ms with the low-latency filters and 0.35 ms with the linear phase filters at 96 kHz, from their group delays [C1]. Other delays inside the codec are not included
+- **Level:** Hi-Fi at DAC full scale returns at about -25 dBFS, because of the -20 dB feed. The loopback is taken before the ADC volume control [C8], so the gain has to come from the volume of OUT1M and OUT2M. About +15 dB gives 103 dB SPL at full scale [E]. The USB signal in the guitar mode has to be lowered in the mixer by the same amount
+- **Tone control:** only the ADC biquad filters are in this path, the DAC ones sit before the loopback mixer [C8]. They would also change the recording
+
+| Setting | Register [C1, C8] |
+|---|---|
+| Mixers on: DAC ASI, side chain, loopback | page 1, 0x2C = 0xD0 |
+| OUT1P and OUT1M independent, also OUT2P and OUT2M | page 0, OUT1x_CFG = 1, OUT2x_CFG = 1 |
+| Tube left to OUT1M | page 17, 0x58 = 0x40, 0x59 = 0x00 |
+| Tube right to OUT2M | page 17, 0x64 = 0x40, 0x65 = 0x00 |
+| Hi-Fi, USB left to OUT1P, right to OUT2P | page 17, 0x0A and 0x16 = 0x40 |
+| Guitar, USB left to OUT1M, right to OUT2M | page 17, 0x08 and 0x14, lowered as above |
+
+In this output mode LDAC is OUT1P, RDAC is OUT1M, LDAC2 is OUT2P and RDAC2 is OUT2M [C8]. Set every unused mixer coefficient to 0, because some are on after reset.
+
+**Main risk:** the datasheet supports all of this up to 48 kHz. Above that it limits the number of channels, filters and mixers used at once [C1]. The report with the exact limits could not be downloaded. If two inputs, four outputs and the loopback do not work together at 96 kHz, this mode runs at 48 kHz.
+
 ## 192 kHz
 
 Not a target since 2026-12-28, see `docs/design.md`. Kept for reference.
@@ -79,6 +109,7 @@ Stereo in plus stereo out at 192 kHz works in TI's own measurements [C4, table 2
 ## Open
 
 - Confirm 96 kHz in both directions on the prototype with the codec as clock master
+- Tube return through the codec at 96 kHz: channel limits, noise, delay and tone control filters, see above
 - Jitter and noise at 44.1 kHz from the 24.576 MHz clock: measure on the prototype
 - The 10 uF capacitors behind the two LDOs add to the plug-in charge, see the USB point in `docs/power.md`
 
@@ -91,5 +122,6 @@ Stereo in plus stereo out at 192 kHz works in TI's own measurements [C4, table 2
 - C5: https://cirrus.com/products/cs4282p
 - C6: CS4282P evaluation board guide, https://statics.cirrus.com/pubs/manual/CDB-DC4282P-CODEC_User_Guide.pdf
 - C7: https://azcus.digikey.com/en/products/detail/asahi-kasei-microdevices-akm/AK4558EN/5322945
+- C8: TI application note SLAAER9, digital channel mixers, https://www.ti.com/lit/pdf/slaaer9
 
 All were read as extracts, not whole datasheets.

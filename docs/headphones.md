@@ -66,7 +66,7 @@ The low limit of the MCU pin is about 1.0 V at 3.3 V supply, from the formula gi
 ## Firmware
 
 - Start-up: codec running and muted, wait until the supplies and coupling capacitors settle, then HP_EN high, wait 7 ms, turn-on takes 6.3 ms at most [H1], then unmute. Start with 3 s [E]: VMID on the Nutube sheet alone has a time constant of about 2.4 s. Measure the shortest silent delay
-- TUBE_EN high in guitar mode and in Hi-Fi through the tube, low in clean Hi-Fi
+- TUBE_EN high in guitar mode and in Hi-Fi through the tube, low in clean Hi-Fi. It also stays low when the tube returns through the codec, see `docs/codec.md`
 - Set HP_EN low before the codec outputs are switched on or off
 - Set the codec input impedance to 10k (ADC_CHx_IMP = 01). The default is 5k [H3] and costs about 3 dB more
 - The recording can be raised digitally in the codec or on the host

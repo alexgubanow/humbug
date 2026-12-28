@@ -70,9 +70,10 @@ USB <-> CH32V307 <-> TAC5212 DAC+                    |            ^
 ## 5. Controls [D]
 
 - **No encoder and no level pot**
-- **USB level:** host volume, applied in the TAC5212 (27 to -100 dB in 0.5 dB steps, over I2C) [S11]. Do not use the range above 0 dB
+- **USB level:** host volume, applied in the TAC5212 (27 to -100 dB in 0.5 dB steps, over I2C) [S11]. Do not use the range above 0 dB, except for the tube return in `docs/codec.md`
 - **Guitar level:** the guitar's own volume, or the drive box level. An internal set-once trimmer per channel, after the tube and before the USB mix, matches it to the headphones. See `docs/headphones.md`
 - **Hi-Fi level:** the same trimmers, plus the codec volume
+- **To test first:** sending the tube signal back through the codec, so that one volume control acts after the tube. See `docs/codec.md` [E]
 - The TAC5212 volume defaults to 0 dB [S11]. **Firmware must start muted, then come up at a low level**
 - **Plug detection:** a mono plug shorts ring to sleeve in a stereo jack, which is enough for the guitar. Headphone plugs are stereo, so that jack needs a real switch contact
 - **Status LED:** no host, muted, clipping. Drive it with DC or PWM well above 20 kHz
@@ -202,7 +203,7 @@ Headphone amp, mix and recording feed, drawn in `hardware/headphones.kicad_sch`.
 
 Not designed yet [O]:
 
-- Simple tone control for guitar mode
+- Simple tone control for guitar mode. The codec filters may do it, see `docs/codec.md`
 
 ## 11. PCB [D]
 
@@ -221,6 +222,7 @@ Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, 
 3. Tube support: which material and shape?
 4. Measure the 30 V boost noise on the prototype, see `docs/power.md`
 5. UAC2 in both directions at 96 kHz on the CH32V307RCT6, then on an iPhone
+6. Tube return through the codec at 96 kHz, see `docs/codec.md`. If it works, the switch U11 and the trimmers RV3 and RV4 can go in the next version
 
 If it does not fit, try in this order: a smaller jack, a second small board for the wall parts, then a bigger tin.
 
