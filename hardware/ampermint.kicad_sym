@@ -406,4 +406,280 @@
 (pin passive line (hide yes) (at 0 -27.94 90) (length 2.54) (name "VSS" (effects (font (size 1.27 1.27)))) (number "A3" (effects (font (size 1.27 1.27)))))
 (pin passive line (hide yes) (at 0 -27.94 90) (length 2.54) (name "VSS" (effects (font (size 1.27 1.27)))) (number "A4" (effects (font (size 1.27 1.27)))))
 ) (embedded_fonts no))
+(symbol "OPA1677DBV" (pin_names (offset 0.127)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "U" (at 0 10.16 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Value" "OPA1677DBV" (at 0 7.62 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa1678.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))(property "Description" "Single low-distortion audio operational amplifier, 36 V, SOT-23-5" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+(symbol "OPA1677DBV_1_1" (polyline (pts (xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)) (stroke (width 0.254) (type default)) (fill (type background)))
+(pin output line (at 7.62 0 180) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin input line (at -7.62 -2.54 0) (length 2.54) (name "-" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin input line (at -7.62 2.54 0) (length 2.54) (name "+" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))))
+(symbol "OPA1677DBV_2_1" (pin power_in line (at -2.54 7.62 270) (length 3.81) (name "V+" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at -2.54 -7.62 90) (length 3.81) (name "V-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+(symbol "Nutube_6P1" (pin_names (offset 0.254) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "V" (at 0 10.16 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Value" "Nutube 6P1" (at 0 7.62 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Footprint" "ampermint:Nutube_6P1_floating" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "https://www.korgnutube.com/en/guide" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))(property "Description" "Korg Nutube 6P1 directly heated twin triode" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+(symbol "Nutube_6P1_1_1" (circle (center 0 0) (radius 5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+(polyline (pts (xy -2.54 2.54) (xy 2.54 2.54)) (stroke (width 0.4) (type default)) (fill (type none)))
+(polyline (pts (xy -3.302 0) (xy 3.302 0)) (stroke (width 0.254) (type dash)) (fill (type none)))
+(arc (start -2.54 -3.302) (mid 0 -1.905) (end 2.54 -3.302) (stroke (width 0.254) (type default)) (fill (type none)))
+(polyline (pts (xy 0 5.08) (xy 0 2.54)) (stroke (width 0.254) (type default)) (fill (type none)))
+(polyline (pts (xy -5.08 0) (xy -3.302 0)) (stroke (width 0.254) (type default)) (fill (type none)))
+(pin passive line (at -7.62 0 0) (length 2.54) (name "G" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 0 7.62 270) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))))
+(symbol "Nutube_6P1_2_1" (circle (center 0 0) (radius 5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+(polyline (pts (xy -2.54 2.54) (xy 2.54 2.54)) (stroke (width 0.4) (type default)) (fill (type none)))
+(polyline (pts (xy -3.302 0) (xy 3.302 0)) (stroke (width 0.254) (type dash)) (fill (type none)))
+(arc (start -2.54 -3.302) (mid 0 -1.905) (end 2.54 -3.302) (stroke (width 0.254) (type default)) (fill (type none)))
+(polyline (pts (xy 0 5.08) (xy 0 2.54)) (stroke (width 0.254) (type default)) (fill (type none)))
+(polyline (pts (xy -5.08 0) (xy -3.302 0)) (stroke (width 0.254) (type default)) (fill (type none)))
+(pin passive line (at -7.62 0 0) (length 2.54) (name "G" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 0 7.62 270) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27))))))
+(symbol "Nutube_6P1_3_1" (rectangle (start -12.7 5.08) (end 12.7 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+(polyline (pts (xy -12.7 0) (xy -7.62 0) (xy -6.35 1.27) (xy -3.81 -1.27) (xy -2.54 0) (xy 2.54 0) (xy 3.81 1.27) (xy 6.35 -1.27) (xy 7.62 0) (xy 12.7 0)) (stroke (width 0.254) (type default)) (fill (type none)))
+(polyline (pts (xy -12.7 -2.54) (xy -10.16 -2.54) (xy -10.16 0)) (stroke (width 0.254) (type default)) (fill (type none)))
+(polyline (pts (xy 12.7 -2.54) (xy 10.16 -2.54) (xy 10.16 0)) (stroke (width 0.254) (type default)) (fill (type none)))
+(polyline (pts (xy 0 0) (xy 0 -5.08)) (stroke (width 0.254) (type default)) (fill (type none)))
+(pin passive line (at -15.24 0 0) (length 2.54) (name "F1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at -15.24 -2.54 0) (length 2.54) (name "F1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 15.24 0 180) (length 2.54) (name "F3" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 15.24 -2.54 180) (length 2.54) (name "F3" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 0 -7.62 90) (length 2.54) (name "F2" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 5.08 -7.62 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+	(symbol "PJ-603"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 8.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PJ-603"
+			(at 0 6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C309272.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "6.35 mm stereo jack, normally closed tip switch, panel mount"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "audio jack receptacle stereo headphones phones TRS connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Jack*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PJ-603_0_1"
+			(rectangle
+				(start -5.08 -5.08)
+				(end -6.35 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.905 -5.08) (xy -1.27 -5.715) (xy -0.635 -5.08) (xy -0.635 0) (xy 2.54 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -5.08) (xy 0.635 -5.715) (xy 1.27 -5.08) (xy 2.54 -5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.778 -5.334) (xy 2.032 -5.842)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 2.54 3.81)
+				(end -5.08 -10.16)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy -2.54 2.54) (xy -2.54 -5.08) (xy -3.175 -5.715) (xy -3.81 -5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -7.62) (xy 1.778 -7.62) (xy 1.778 -5.334) (xy 1.524 -5.842)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "PJ-603_1_1"
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 2.54 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -5.08 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -7.62 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 )

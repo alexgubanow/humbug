@@ -11,7 +11,7 @@ Schematic: `hardware/power.kicad_sch`, 2026-12-28. Marks as in `docs/design.md`.
 | +3V3 | +5V | U7 TPS7A2033 | CH32V307, codec IOVDD, clocks, LED |
 | +3.3VA | +5V | U6 TPS7A2033 | codec AVDD, Nutube filaments and grid bias, headphone amp |
 | VBOOST, 30.4 V | +5V | U3 TPS61170, 1.2 MHz | Q1 only |
-| +30VA, about 29 V [E] | VBOOST | Q1 with R7 and C14 as a filter | Nutube anodes and their buffers, 10 mA budget [E] |
+| +30VA, about 29 V [E] | VBOOST | Q1 with R7 and C14 as a filter | Nutube anodes and the op-amps on the Nutube sheet, 15 mA budget [E] |
 
 ## Why
 
@@ -27,13 +27,13 @@ Values are read from the graph. The lowest point at 30 V is about 0.04% near -24
 
 - **One 5 V rail** [D]: the codec runs from 3.3 V, so no clean 5 V supply is needed. The CS4272 needed one, but it is obsolete
 - **Why not 48 V** [D]: the Korg graph stops at 30 V. The worst-case anode power with 330k would be 1.75 mW, over the 1.7 mW limit [P9]. The grid needs a positive bias only below about 40 V [P9]. The TPS61170 would need two more diodes and two more capacitors [P1], and the transistor and capacitors a higher rating
-- **Boost:** TPS61170 [D], fixed-frequency PWM at 1.2 MHz (1.0 to 1.5 MHz), up to 38 V out, 0.96 A minimum switch limit, 40 ns minimum on-time [P1]. The load is about 6 mA [E] and gives pulses of about 0.33 us with 10 uH [E], so it should skip pulses only below about 0.1 mA [E]. The XL6107 needs three parts fewer but reaches only 32 V, and its datasheet gives no minimum on-time or minimum switch limit
+- **Boost:** TPS61170 [D], fixed-frequency PWM at 1.2 MHz (1.0 to 1.5 MHz), up to 38 V out, 0.96 A minimum switch limit, 40 ns minimum on-time [P1]. The load is about 10.5 mA [E] and gives pulses of about 0.44 us with 10 uH [E], so it should skip pulses only below about 0.1 mA [E]. The XL6107 needs three parts fewer but reaches only 32 V, and its datasheet gives no minimum on-time or minimum switch limit
 
 ## Values
 
 - VBOOST = 1.229 x (1 + 237k / 10k) = 30.4 V, worst case about 31.6 V with FB and 1% resistor tolerance. Limits: 38 V output, 40 V on SW [P1]
 - Duty cycle is about 84% from 5 V in continuous mode [E]. The limit is 90% minimum [P1]
-- The datasheet promises 150 mA at 24 V from 5 V [P1]. The budget here is 10 mA
+- The datasheet promises 150 mA at 24 V from 5 V [P1]. The budget here is 15 mA
 - R4 and C8 are the 10k and 680 pF recommended for many applications [P1]. Check the step response on the prototype
 - D1 is the diode recommended in the datasheet [P1]. It has a 40 V rating
 - L1 is 10 uH, the recommended range is 10 to 22 uH [P1]. C9 and C10 are 2.2 uF, 50 V each, because ceramic capacitors lose much of their value at 30 V [E]. The datasheet wants 1 to 10 uF at the output [P1]
@@ -46,8 +46,8 @@ Values are read from the graph. The lowest point at 30 V is about 0.04% near -24
 |---|---|---|
 | +3V3: MCU 22.4 mA typ [P7], clocks, USB PHY unknown | 65 mA | 65 mA |
 | +3.3VA: codec 28.5 mA with ADC, DAC and PLL on [P8], filaments 34 mA, headphone amp | 105 mA | 105 mA |
-| +30VA, full budget | 10 mA | 80 mA |
-| **Total** | | **about 250 mA** |
+| +30VA, full budget | 15 mA | 120 mA |
+| **Total** | | **about 290 mA** |
 
 ## Pins checked
 
@@ -66,7 +66,7 @@ Values are read from the graph. The lowest point at 30 V is about 0.04% near -24
 - Measure +30VA noise in the audio band on the prototype
 - USB allows 10 uF at plug-in. The input has 9.9 uF nominal, plus the boost output that charges through L1 and D1. Confirm with the iPhone
 - No fuse on VBUS, and +30VA is not short-circuit proof. With the boost off, +5V still reaches +30VA through L1 and D1
-- The op-amp supply is not chosen. It was +5VA, which no longer exists
+- The guitar and Nutube op-amps take 10.1 mA typical, 12.6 mA at most, of the 15 mA +30VA budget, see `docs/nutube.md`. The base current of Q1 through R7 then costs up to about 1.4 V, so +30VA is 28 to 29 V [E]. The headphone amp MAX97220A will run from +5V, not from +3.3VA as in the table above
 
 ## Sources
 

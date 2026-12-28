@@ -15,7 +15,7 @@ Schematic: `hardware/codec.kicad_sch`, 2026-12-28. Marks as in `docs/design.md`.
 | DAC THD+N | -104 dB | -94 dB, headphone load |
 | Full scale | 2 Vrms | 1 Vrms |
 
-- **Separate outputs for the tube and the clean path.** Each output pin can be an independent single-ended output with its own volume [C1]. OUT1P and OUT2P feed the tube, OUT1M and OUT2M carry the clean backing track. This may save the analog switch for playback. Decide on the analog sheet [O]
+- **Separate outputs for the tube and the clean path.** Each output pin can be an independent single-ended output with its own volume [C1]. OUT1P and OUT2P feed the tube, OUT1M and OUT2M carry the clean backing track. This saves the analog switch, see `docs/nutube.md`
 - **Clock off until the firmware asks for it.** The digital inputs must not toggle while the supplies come up [C1]. R10 holds the oscillator in standby, and CLK_EN starts it
 
 ## 192 kHz
@@ -41,7 +41,7 @@ Stereo in plus stereo out at 192 kHz works in TI's own measurements [C4, table 2
 - R10 is 5.1k. Kyocera does not give the strength of the pull-up inside the oscillator, so measure that pin 1 stays below 1 V [E]
 - Oscillator edges are 2.5 ns at most at 3.3 V [C3]. The codec needs less than 5 ns [C1]
 - ADDR to ground gives I2C address 0x50, 7-bit [C1]
-- DAC full scale is 1 Vrms or +2.2 dBu, so the analog sheet must take off about 17 to 27 dB in front of the tube
+- DAC full scale is 1 Vrms or +2.2 dBu, and `hardware/nutube.kicad_sch` takes off 21.8 dB in front of the tube
 
 ## Firmware
 

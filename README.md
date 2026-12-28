@@ -23,7 +23,7 @@ There are no knobs. The computer sets the USB volume and the guitar sets its own
 - **Codec:** TAC5212, target 24-bit / 192 kHz in both directions
 - **Clocks:** one 24.576 MHz audio oscillator, codec as clock master
 - **Tube stage:** Korg Nutube 6P1, floating on soft supports with flexible wires
-- **Guitar input:** 6.35 mm jack, 1 MΩ, JFET buffer
+- **Guitar input:** 6.35 mm jack, 1 MΩ, OPA1677 buffer
 - **Power:** USB-C 5 V only, no battery
 - **PCB:** one 4-layer board with parts on both sides
 - **Hosts:** Windows, macOS, Linux, Android and USB-C iPhones, no custom driver

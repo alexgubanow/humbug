@@ -1,6 +1,6 @@
 # Parts for the fit study
 
-Status, 2026-12-28. Board parts below are **candidates that prove the space**, not decisions. The result is in `docs/feasibility.md`. Since then the codec changed to the TAC5212 (4 x 4 mm, `docs/design.md`), only the 24.576 MHz oscillator is left (`docs/codec.md`), and the power section now has one boost, one inductor and no 5 V LDO (`docs/power.md`).
+Status, 2026-12-28. Board parts below are **candidates that prove the space**, not decisions. The result is in `docs/feasibility.md`. Since then the codec changed to the TAC5212 (4 x 4 mm, `docs/design.md`), only the 24.576 MHz oscillator is left (`docs/codec.md`), and the power section now has one boost, one inductor and no 5 V LDO (`docs/power.md`). The six op-amps became one OPA1677 and one OPA1679, the analog switches are gone and the headphone amp is the MAX97220A, also 3 x 3 mm (`docs/nutube.md`).
 
 Marks: **[M]** measured by Alex, **[S]** read from a datasheet, **[E]** estimate or assumption, **[O]** open. All sizes in mm.
 

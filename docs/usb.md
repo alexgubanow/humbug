@@ -33,10 +33,12 @@ The datasheet limits the I2S clock to **8 MHz**, as master and as slave [U1, tab
 | I2S_DIN, fallback | PB14 | 35 | SPI2_MISO |
 | I2C_SCL / I2C_SDA | PB10 / PB11 | 29 / 30 | I2C2. I2C1 would need a remap, its default pins are the USB pins |
 | CLK_EN | PC6 | 37 | GPIO, held low by R10 on the codec sheet until the firmware drives it |
+| GUITAR_DET, input | PC4 | 24 | GPIO, low with a guitar plug, see `docs/nutube.md` |
+| HIFI, input | PC5 | 25 | GPIO, high with the Hi-Fi jumper. Never drive it low |
 | Status LED | PC9 | 40 | TIM8_CH4, so PWM is possible |
 | SWDIO / SWCLK | PA13 / PA14 | 46 / 49 | Debug |
 
-Free for the analog sheets: PA0 to PA12, PB0, PB1, PB4, PB8, PB9, PC0 to PC5, PC7, PC8, PC10 to PC12, PD2. The guitar mode input, headphone plug detection and any mute or amp enable go there.
+Free: PA0 to PA12, PB0, PB1, PB4, PB8, PB9, PC0 to PC3, PC7, PC8, PC10 to PC12, PD2. Headphone plug detection and any mute or amp enable go there.
 
 ## Crystal
 
