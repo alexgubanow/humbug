@@ -107,8 +107,10 @@ Chosen over the CH32V305RBT6 for its RAM. The CH32V305RBT6 (LCSC C5187529, 128 K
 
 - The I2S mode register offers slave transmit, slave receive, master transmit or master receive, one role per port [S2]. **Plan on two ports:** I2S2 for one direction and I2S3 for the other, both slaves on the same LRCK and SCLK
 - None of the pins above clash with each other
+- **The I2S clock is rated for 8 MHz at most, and 192 kHz with 32-bit slots needs 12.288 MHz** [S1, table 4-29]. Up to 96 kHz is within the rating. The sheet is wired so that SPI2, rated for 72 MHz, can take over, see `docs/usb.md`
+- Drawn in `hardware/usb.kicad_sch`. Pins, values, reasons and open points are in `docs/usb.md`
 - 16, 24 and 32-bit data lengths are supported [S2]
-- Crystal frequency needed for the USB HS PHY: read the clock chapter of the reference manual [O]
+- Crystal: 8 MHz [D]. The USB PHY accepts 3, 4, 5 or 8 MHz [S2, RCC_CFGR2]
 
 RAM budget at 192 kHz, stereo, 4-byte slots: 1,536 bytes per ms each way. Two 4 ms rings take about 12 KB, plus under 1 KB for packets.
 
@@ -208,8 +210,7 @@ Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, 
 2. Does the board go in with the jacks fitted (USB-C end first), and does a USB-C plug latch fully?
 3. Tube support: which material and shape?
 4. Measure the 30 V boost noise on the prototype, see `docs/power.md`
-5. USB high-speed crystal frequency
-6. UAC2 in both directions at 192 kHz on the CH32V307RCT6, then on an iPhone
+5. UAC2 in both directions at 192 kHz on the CH32V307RCT6, above its I2S clock rating, then on an iPhone
 
 If it does not fit, try in this order: a smaller jack, a second small board for the wall parts, then a bigger tin.
 
