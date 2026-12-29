@@ -42,7 +42,7 @@ Guitar:  guitar -> tube -> ADC -> loopback mixer -> OUT1M, OUT2M -> U15 -> phone
 
 - **Why:** the volume then acts after the tube, so tube noise drops together with the music. On the direct path it stays constant, 20 to 41 dB SPL in the ATH-M50xBT depending on the trimmers [E, calculated]
 - The loopback mixer can send either ADC channel to any of the four outputs, and mixes it with the USB signal [C1, C8]
-- TUBE_EN stays low, so the direct path through U11 is off. That path stays as the fallback
+- Both jumpers of JP2 are in the off position, so the direct path is off. That path stays as the fallback
 - **Delay:** 0.14 ms with the low-latency filters and 0.35 ms with the linear phase filters at 96 kHz, from their group delays [C1]. Other delays inside the codec are not included
 - **Level:** Hi-Fi at DAC full scale returns at about -25 dBFS, because of the -20 dB feed. The loopback is taken before the ADC volume control [C8], so the gain has to come from the volume of OUT1M and OUT2M. About +15 dB gives 103 dB SPL at full scale [E]. The USB signal in the guitar mode has to be lowered in the mixer by the same amount
 - **Tone control:** only the ADC biquad filters are in this path, the DAC ones sit before the loopback mixer [C8]. They would also change the recording
@@ -112,6 +112,15 @@ Stereo in plus stereo out at 192 kHz works in TI's own measurements [C4, table 2
 - Tube return through the codec at 96 kHz: channel limits, noise, delay and tone control filters, see above
 - Jitter and noise at 44.1 kHz from the 24.576 MHz clock: measure on the prototype
 - The 10 uF capacitors behind the two LDOs add to the plug-in charge, see the USB point in `docs/power.md`
+
+## Placement
+
+In `hardware/humbug.kicad_pcb`, optimized on 2026-12-28, all on the top side, not routed.
+
+- U2 sits between the CH32V307 and the Nutube, so no digital part is under the tube
+- The digital pins face left and up, the analog pins right and down
+- The capacitors of AVDD, DREG, IOVDD and VREF are the closest parts, as the datasheet asks [C1, section 9.4.1]
+- Y1 is above U2. U6 is above Y1
 
 ## Sources
 

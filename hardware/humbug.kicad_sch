@@ -44,7 +44,7 @@
 (pin "GUITAR_DET" input (at 177.8 73.66 0) (uuid "0530ad04-f2bf-5760-b9a3-8f16b6c0bdd5") (effects (font (size 1.27 1.27)) (justify right)))
 (pin "HIFI" input (at 177.8 76.2 0) (uuid "2114a318-183d-51ec-86e5-a63b6e4480c7") (effects (font (size 1.27 1.27)) (justify right)))
 (pin "HP_EN" output (at 177.8 78.74 0) (uuid "5f552a2e-c80e-584e-8004-464afc37dfe0") (effects (font (size 1.27 1.27)) (justify right)))
-(pin "TUBE_EN" output (at 177.8 81.28 0) (uuid "7b78ca12-3da1-5cb2-a265-533ed5d71437") (effects (font (size 1.27 1.27)) (justify right)))
+
 (pin "HP_DET" input (at 177.8 83.82 0) (uuid "dbcbb68e-2244-5d54-8e54-1314d4bcf599") (effects (font (size 1.27 1.27)) (justify right)))
 (instances (project "humbug" (path "/6c407cb8-6d35-40f1-9b66-ab9d303d6b4a" (page "4")))))
 (wire (pts (xy 101.6 58.42) (xy 127 58.42)) (stroke (width 0) (type default)) (uuid "edf66b9a-cad3-5e86-ac38-35d449bcabd5"))
@@ -82,7 +82,7 @@
 (property "Sheetname" "Headphones" (at 203.2 133.9084 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 (property "Sheetfile" "headphones.kicad_sch" (at 203.2 160.6046 0) (effects (font (size 1.27 1.27)) (justify left top)))
 (pin "HP_EN" input (at 203.2 139.7 180) (uuid "1224d160-715e-5140-80af-fe81cab854a3") (effects (font (size 1.27 1.27)) (justify left)))
-(pin "TUBE_EN" input (at 203.2 142.24 180) (uuid "1880ae1f-9798-5c87-8f18-f77610c9075e") (effects (font (size 1.27 1.27)) (justify left)))
+
 (pin "HP_DET" output (at 203.2 144.78 180) (uuid "9a20c447-6986-5e1d-83d3-dfd775e8b09b") (effects (font (size 1.27 1.27)) (justify left)))
 (pin "TUBE_L" input (at 254 139.7 0) (uuid "0660b3eb-45d5-565d-a0bd-e9010a1349bb") (effects (font (size 1.27 1.27)) (justify right)))
 (pin "TUBE_R" input (at 254 142.24 0) (uuid "39a24c2e-44cf-54ff-8a56-5a27b8e88e42") (effects (font (size 1.27 1.27)) (justify right)))
@@ -94,9 +94,6 @@
 (wire (pts (xy 177.8 78.74) (xy 187.96 78.74)) (stroke (width 0) (type default)) (uuid "b6535b60-a107-5c1e-a554-556474804ebc"))
 (wire (pts (xy 187.96 78.74) (xy 187.96 139.7)) (stroke (width 0) (type default)) (uuid "6ac16cf1-5139-5c27-a2d8-90743f505595"))
 (wire (pts (xy 187.96 139.7) (xy 203.2 139.7)) (stroke (width 0) (type default)) (uuid "bb5fffe0-2be0-500d-ab74-c28bfffddc64"))
-(wire (pts (xy 177.8 81.28) (xy 185.42 81.28)) (stroke (width 0) (type default)) (uuid "513e7e4d-7521-5ab6-a846-d44ddffee388"))
-(wire (pts (xy 185.42 81.28) (xy 185.42 142.24)) (stroke (width 0) (type default)) (uuid "3e2c5459-f010-551a-bfae-63ca647b4c8a"))
-(wire (pts (xy 185.42 142.24) (xy 203.2 142.24)) (stroke (width 0) (type default)) (uuid "30a57e00-eb3a-5791-a14b-5bd619a3fa89"))
 (wire (pts (xy 177.8 83.82) (xy 182.88 83.82)) (stroke (width 0) (type default)) (uuid "63c6d62e-f557-5829-bced-a950d418b444"))
 (wire (pts (xy 182.88 83.82) (xy 182.88 144.78)) (stroke (width 0) (type default)) (uuid "a89619ee-3ff7-5f8a-9c7f-952af4f0ed39"))
 (wire (pts (xy 182.88 144.78) (xy 203.2 144.78)) (stroke (width 0) (type default)) (uuid "7f86e541-dff3-5b9c-83ea-a84d4941185b"))

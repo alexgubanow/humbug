@@ -38,12 +38,11 @@ The datasheet limits the I2S clock to **8 MHz**, as master and as slave [U1, tab
 | GUITAR_DET, input | PC4 | 24 | GPIO, low with a guitar plug, see `docs/nutube.md` |
 | HIFI, input | PC5 | 25 | GPIO, high with the Hi-Fi jumper. Never drive it low |
 | HP_EN, output | PC1 | 9 | GPIO, high turns the headphone amp on, see `docs/headphones.md` |
-| TUBE_EN, output | PC2 | 10 | GPIO, high connects the tube to the headphone amp |
 | HP_DET, input | PC3 | 11 | GPIO, high with a headphone plug |
 | Status LED | PC9 | 40 | TIM8_CH4, so PWM is possible |
 | SWDIO / SWCLK | PA13 / PA14 | 46 / 49 | Debug |
 
-Free: PA0 to PA12, PB0, PB1, PB4, PB8, PB9, PC0, PC7, PC8, PC10 to PC12, PC13 to PC15, PD2.
+Free: PA0 to PA12, PB0, PB1, PB4, PB8, PB9, PC0, PC2, PC7, PC8, PC10 to PC12, PC13 to PC15, PD2.
 
 ## Crystal
 
@@ -60,6 +59,16 @@ Free: PA0 to PA12, PB0, PB1, PB4, PB8, PB9, PC0, PC7, PC8, PC10 to PC12, PC13 to
 - C35, 0.1 uF on reset. The pull-up is inside the chip [U1, figure 4-7]
 - R11 pulls BOOT0 low: start from flash. R13 pulls BOOT1 (PB2) low, so that BOOT0 high starts the built-in bootloader [U2, table 1-1]. Both are 10k
 - D2 with R12, 1k: about 1.2 mA [E]
+
+## Placement
+
+In `hardware/humbug.kicad_pcb`, optimized on 2026-12-28, all on the top side, not routed.
+
+- U1 is right behind U17, so the USB pair is about 5 mm from U17 to U1. D- is above D+ on both, so this part needs no crossing
+- The I2S2 and I2C pins face the codec. I2S3 (pins 50, 55 and 57) is on the USB side and has to go around
+- The 0.1 uF capacitors sit within 2.1 mm of their supply pins: C29 VBAT, C34 pin 64, C33 pin 48, C32 pin 32, C30 pin 19, C31 VDDA. C28 is next to pin 19
+- Y2 is below U1 with C36 and C37 between them. OSC_IN and OSC_OUT do not cross
+- J4 stays near the top edge, pin 1 at the top
 
 ## J4, programming
 

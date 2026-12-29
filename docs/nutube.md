@@ -90,11 +90,34 @@ Turn RV1 and RV2 fully counterclockwise before the first power-up. Raise each un
 | TC33X-2-103E | 2 wiper, 3 clockwise end | N5 |
 | NRJ6HM-1 | S sleeve, R ring, T tip, TN switch, closed to the tip without a plug. The jack also has RN and SN, not used and not in the symbol | N6 |
 
-- V1 has a new footprint, `Nutube_6P1_floating`: 10 wire holes at 2 mm pitch beside the floating tube, 1.0 mm drill [N7]. Which end is pin 1 is an assumption [E], check it before the layout
+- V1 has a new footprint, `Nutube_6P1_floating`: 10 wire holes at 2 mm pitch beside the floating tube, 1.0 mm drill [N7]. Pin 1 is at the bottom in KiCad's top view. This matches the datasheet drawing, seen from the glass side with the leads towards the viewer [N1, page 2]
+- The leads end 2.0 mm from the glass edge and are 6.0 +/- 1.0 mm long below the glass [N1, page 2]. The tube floats 5 mm above the board, so they have to be trimmed. The 3D model shows them trimmed to 2 mm [E]
 - J2 and J3 hang on the tin wall. Their footprint `Jack_6.35mm_Neutrik_NRJ6HM-1_WirePads` has four wire holes at 2.54 mm pitch, 1.0 mm drill, in the order S, R, T, TN. Pitch and drill are our choice, not from the drawing [E]
+
+## 3D models
+
+Drawn by us in `hardware/3dshapes`. No manufacturer files, because the repository is public.
+
+| Model | From the datasheet | Assumed [E] |
+|---|---|---|
+| `Nutube_6P1_floating` | glass 45 x 16 x 5.6, leads, window, 8 mm exhaust cap 0.7 thick, anodes [N1, page 2] | parts inside the glass, scaled from the drawing and Korg's photos |
+| `Potentiometer_Bourns_TC33X-2_Vertical` | 3.0 x 3.8 x 1.2, terminals, cross slot [N5] | heights inside the part, scaled from the drawing |
+| `Oscillator_SMD_Kyocera_KC2520Z-4Pin_2.5x2.0mm` | 2.5 x 2.0, pads, 0.8 maximum height [N13] | cap size, scaled from the drawing |
+
+U15 uses KiCad's TQFN-16 model with a 1.6 mm pad. Only the pad on the underside differs from our footprint.
+
+## Placement
+
+In `hardware/humbug.kicad_pcb`, optimized on 2026-12-28, all on the top side, not routed.
+
+- U13 is under the tube, next to the wire holes of the anodes. R27 and R28 are between them
+- The guitar input runs in one line from J2 to U10: R14, C38, Q2, D3, R16
+- RV1, RV2 and JP1 stand beside the tube or in the upper arm, so they can be reached with the tube fitted
+- No parts are under the two tube supports
 
 ## Open
 
+- Check with the real tube that the leads of pins 1 and 2 clear the jumper caps of JP2. JP2 now stands at x 161.75, which leaves about 0.5 mm on paper [E, calculated]. It cannot go more than about 0.1 mm further right, because its pads need 0.5 mm to the board edge behind the jacks
 - Measure on the prototype: noise, bias spread, the mute through Q2. With JP1 fitted, the input of U10 sits near 0 V, below its 0.5 V minimum [N2]
 - X5R capacitors in the signal path can add distortion at low frequencies and pick up vibration
 - The placement board still shows the old op-amps and switches
@@ -114,5 +137,6 @@ Turn RV1 and RV2 fully counterclockwise before the first power-up. Raise each un
 - N10: https://www.ti.com/lit/ds/symlink/opa1622.pdf
 - N11: https://www.ti.com/lit/ds/symlink/tpa6132a2.pdf
 - N12: TAC5212 datasheet, `docs/codec.md` C1, section 6.5
+- N13: Kyocera Clock Z-Series, PDF page 1, https://ele.kyocera.com/assets/products/crystal-device/clock_z_e.pdf
 
 All were read as extracts, not whole datasheets.

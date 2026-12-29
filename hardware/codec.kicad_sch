@@ -1093,7 +1093,7 @@
 (symbol (lib_id "Oscillator:KC2520Z") (at 106.68 119.38 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "ea4bc81f-948f-5dda-9409-1428bd2d642f")
 (property "Reference" "Y1" (at 99.06 113.03 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left)))
 (property "Value" "KC2520Z 24.576M" (at 109.22 125.984 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Footprint" "Oscillator:Oscillator_SMD_Kyocera_KC2520Z-4Pin_2.5x2.0mm" (at 106.68 119.38 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+(property "Footprint" "humbug:Oscillator_SMD_Kyocera_KC2520Z-4Pin_2.5x2.0mm" (at 106.68 119.38 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 (property "Datasheet" "https://ele.kyocera.com/assets/products/crystal-device/specification/KC2520Z25.0000C1KX00_e.pdf" (at 106.68 119.38 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 (property "MPN" "KC2520Z24.5760C1KX00" (at 106.68 119.38 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 (property "LCSC" "" (at 106.68 119.38 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))

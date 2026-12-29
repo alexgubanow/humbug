@@ -2721,7 +2721,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
+			(property "Footprint" "humbug:Texas_DRV0006A_WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
 				(at 1.27 -6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4046,7 +4046,7 @@
 (symbol (lib_id "humbug:TPS61170DRV") (at 76.2 177.8 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "8c79a9b3-1ed8-514d-ad4a-b7b1a5b022ac")
 (property "Reference" "U3" (at 71.12 170.18 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left)))
 (property "Value" "TPS61170DRVR" (at 71.12 171.958 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Footprint" "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm" (at 76.2 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+(property "Footprint" "humbug:Texas_DRV0006A_WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm" (at 76.2 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61170.pdf" (at 76.2 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 (property "MPN" "TPS61170DRVR" (at 76.2 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 (property "LCSC" "C15163" (at 76.2 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))

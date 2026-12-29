@@ -60,6 +60,17 @@ Values are read from the graph. The lowest point at 30 V is about 0.04% near -24
 | BC847C | 1 B, 2 E, 3 C | P6 |
 | USB4105 | A1 A12 B1 B12 GND, A4 A9 B4 B9 VBUS, A5 CC1, B5 CC2, A6 B6 D+, A7 B7 D- | P5 |
 
+## Placement
+
+In `hardware/humbug.kicad_pcb`, optimized on 2026-12-28, all on the top side, not routed.
+
+- The boost sits at the bottom left, away from the Nutube. The loop U3, D1, C9 is about 6 mm between pads, because it switches fast [P1, section 11]. L1 is next to D1
+- U7 sits next to the CH32V307, U6 next to the codec and Y1
+- FB1, R3 and C2 are next to J1
+- U3 uses a footprint drawn from the land pattern and stencil in the datasheet [P1, PDF pages 35 and 36]. The KiCad one has shorter pads
+- Footprints checked against drawings: J1 [P5], L1 against the SRN4018 sheet, https://www.farnell.com/datasheets/4825185.pdf, assuming the SRN4018TA has the same pads [E], D1 against the onsemi values
+- Not checked against package drawings yet: Q1, U17
+
 ## Open
 
 - No TME number found or checked for the TPS61170DRVR, MBR0540T1G, SRN4018TA-100M, 237k, 10k, 680 pF, 1 ohm and 2.2 uF 50 V parts. Their TME field is empty

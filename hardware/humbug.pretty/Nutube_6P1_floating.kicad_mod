@@ -196,7 +196,7 @@
 		(layers "*.Cu" "*.Mask")
 		(uuid "a91e25bf-302c-5574-b5d2-41c7c2129b50")
 	)
-	(model "${KIPRJMOD}/3dshapes/Fit_Nutube_6P1_floating.step"
+	(model "${KIPRJMOD}/3dshapes/Nutube_6P1_floating.step"
 		(offset
 			(xyz 0 0 0)
 		)

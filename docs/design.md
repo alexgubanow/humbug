@@ -42,7 +42,7 @@ A closed Altoids tin that works as a headphone amp, a guitar practice amp and a 
 - Lid: plain, no window, bonded to ground with a spring contact or conductive tape [D]
 - **Left short wall:** USB-C only, centred [D]
 - **Right short wall:** two 6.35 mm jacks, guitar and headphones, both with plug detection [D]. Holes 8.75 mm either side of the middle and 6.63 mm above the bottom [E], for the NRJ6HM-1
-- **Inside, on the board:** no knobs. One jumper, set-once trimmers and a small status LED [D]
+- **Inside, on the board:** no knobs. The Hi-Fi jumper JP1, two set-once jumpers on JP2, set-once trimmers and a small status LED [D]
 - A 6.35 mm jack was tested in the tin and fits. Its part number is not recorded [O]
 
 Everything **fits**, with the Neutrik NRJ6HM-1 for both jacks: see `docs/feasibility.md`, with parts in `docs/parts-fit.md`.
@@ -205,7 +205,7 @@ Guitar input and Nutube stage [D], drawn in `hardware/nutube.kicad_sch`. Values,
 Headphone amp, mix and recording feed, drawn in `hardware/headphones.kicad_sch`. Values, reasons, pin checks and open points are in `docs/headphones.md`:
 
 - MAX97220A on +5V [D]. It drives the headphones for the tube and the clean path and mixes them with resistors, so no mixer chip is needed
-- A TMUX1136 switch takes the tube out of the mix for the clean Hi-Fi mode and at power-up
+- Two jumpers on JP2, one per channel, connect the direct tube path to the headphone amp or ground it [D]. They are set once
 - One level trimmer per channel for the tube, and a -20 dB feed to the ADC
 - Muted until the firmware turns it on
 - Reference headphones: Audio-Technica ATH-M50xBT, 38 ohm, 99 dB/mW, wired
@@ -216,13 +216,16 @@ Not designed yet [O]:
 
 ## 11. PCB [D]
 
-- One 4-layer board, parts on both sides, 0402 passives
-- 65.85 x 54.6 mm, cut straight just behind the two jacks. No board beside them
+- One 4-layer board, 0402 passives. All parts are on the top side for now, the back is free
+- All schematic parts and nets are in the board since 2026-12-28. All sections are placed, all on the top side, see the Placement part of each block's document. Nothing is routed. Next: routing
+- Placement rules, from the datasheets of the TPS61170, TAC5212, MAX97220A, TPS7A20 and OPA1679: boost loop and supply capacitors first, then crystal and USB, then the high-impedance audio nodes, then the rest. Digital parts stay left of the tube. Connectors, tube and screw holes were not moved
+- Result of the optimization [E, straight lines between pads]: signal connections 1130 to 840 mm, crossings 143 to 37, average distance of a supply capacitor to its pin 2.2 to 1.7 mm
+- 80.25 x 54.6 mm with the two arms beside the jacks, 61.7 mm to the cut behind the jacks. The USB-C edge is straight, without a tab [D]. Its corners have a radius of 11.45
 - Digital at the left end near USB-C, analog along the rest, headphone return kept away from the guitar input and the Nutube
 - One solid ground plane with careful placement is the starting point. Do not split it without a reason
-- The Nutube floats 5 mm above the board, with only analog parts on the top side below it. Its top is 10.6 mm above the board, which leaves 6 mm to the lid [E]
+- The Nutube floats 5 mm above the board, with only analog parts on the top side below it. Its top is 10.6 mm above the board, which leaves 6 mm to the lid [E]. Its leads clear the jumper caps of JP2 by about 0.5 mm, see `docs/nutube.md` [E]
 
-Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, out of about 3,570 mm2 per side [E].
+Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, out of about 3,670 mm2 per side [E].
 
 ## 12. Open questions, most important first
 
@@ -231,7 +234,7 @@ Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, 
 3. Tube support: which material and shape?
 4. Measure the 30 V boost noise on the prototype, see `docs/power.md`
 5. UAC2 in both directions at 96 kHz on the CH32V307RCT6, then on an iPhone
-6. Tube return through the codec at 96 kHz, see `docs/codec.md`. If it works, the switch U11 and the trimmers RV3 and RV4 can go in the next version
+6. Tube return through the codec at 96 kHz, see `docs/codec.md`. If it works, the header JP2 and the trimmers RV3 and RV4 can go in the next version
 
 If it does not fit, try in this order: a smaller jack, a second small board for the wall parts, then a bigger tin.
 

@@ -11,7 +11,7 @@ Layout: `hardware/humbug.kicad_pcb`. USB-C on the left wall, two 6.35 mm jacks o
 
 ## Area per side
 
-Board: 65.85 x 54.6 mm, 67.15 long with the USB-C tab. Corner radius 10.15 at the USB-C end, straight cut at the jack end = about **3,570 mm2 per side**.
+Board: 80.25 x 54.6 mm with the arms beside the jacks. Straight USB-C edge without a tab, corner radius 11.45, cutout behind the jacks = about **3,670 mm2 per side**.
 
 | | Top, mm2 | Bottom, mm2 |
 |---|---|---|
@@ -55,7 +55,7 @@ KiCad 11.0.0: **no courtyard overlaps**. The other 88 messages do not affect the
 ## Biggest risks
 
 1. **The jack.** Another jack changes the board length, the wall holes and the lid cuts. The nut also ends 0.5 mm above the table, close to the bend between wall and floor [O]
-2. **Getting the board in.** With the jacks fitted, the USB-C end goes under the rim first, then the jack end comes down, with 0.3 mm to the jack bodies. Not tested. The USB-C face also sits about 0.8 mm behind the outside of the tin, so check that a plug latches fully
+2. **Getting the board in.** With the jacks fitted, the USB-C end goes under the rim first, then the jack end comes down, with 0.3 mm to the jack bodies. The whole USB-C edge now goes 0.9 mm under the rim, not only the part at the socket [E, calculated]. Not tested. The USB-C face also sits about 0.8 mm behind the outside of the tin, so check that a plug latches fully
 3. **Noise.** Two boost converters and the USB chip share a small box with a high-impedance tube stage and a guitar input
 
 A 15 mm plug body just touches the table, because the holes are 7.5 mm up. Add rubber feet of 1 to 2 mm.
