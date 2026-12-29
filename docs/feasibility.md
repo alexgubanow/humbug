@@ -1,63 +1,50 @@
 # Feasibility: does Humbug fit in the tin?
 
-2026-12-28. Placement study only: no schematic, no routing. Marks as in `design.md`. Parts and sources are in `docs/parts-fit.md`.
+First study 2026-12-28, updated 2026-12-29 to the placed board. Marks as in `design.md`. Tin sizes and jacks are in `docs/parts-fit.md`.
 
 ## Verdict: fits, without cutting the lid, using the Neutrik NRJ6HM-1
 
-Layout: `hardware/humbug.kicad_pcb`. USB-C on the left wall, two 6.35 mm jacks on the right wall, the Nutube across the middle, no knobs. Both jacks are the Neutrik NRJ6HM-1.
+Layout: `hardware/humbug.kicad_pcb`. USB-C on the left wall, two 6.35 mm jacks on the right wall, the Nutube across the middle, no knobs.
 
 - Both jacks bolt to the tin and connect with short wires. The board is U-shaped around them and ends 0.5 mm behind the jack bodies
-- With the PJ-603, the lid needs two notches of about 9.5 x 1.3 mm, one per nut, plus some clearance. Not accepted, the lid stays uncut, so the PJ-603 is out. See `design.md`, section 3
+- The HOOYA PJ-603 from the first study is out: it needs two notches in the lid, and the lid stays uncut. See `design.md`, section 3
 
-## Area per side
+## Area
 
-Board: 80.25 x 54.6 mm with the arms beside the jacks. Straight USB-C edge without a tab, corner radius 11.45, cutout behind the jacks = about **3,670 mm2 per side**.
+Board: 80.25 x 54.6 mm with the arms beside the jacks, straight USB-C edge, corner radius 11.45, cutout behind the jacks = about **3,670 mm2 per side**.
 
-| | Top, mm2 | Bottom, mm2 |
-|---|---|---|
-| Parts and estimated passives | 1,453 | 546 |
-| Nutube supports and wire pads | 251 | 0 |
-| **Total** | **1,704 (48 %)** | **546 (15 %)** |
-
-These are courtyard areas. The space for small passives, trimmers, the LED and the jumper is an estimate [E], because there is no schematic yet.
+All parts are on the top side. Their courtyards add up to about 1,075 mm2 without the tube, or 29 % [E, bounding boxes]. The back is free.
 
 ## Height stack
 
-From the outside bottom of the tin, mm. The board height is a proposal.
+From the outside bottom of the tin, mm [E, calculated].
 
 | Level | Height |
 |---|---|
-| Floor + insulation [E] | 0 to 0.55 |
-| Space for bottom parts | 0.55 to 2.55 |
-| Board | 2.55 to 4.15 |
-| Jack body, pins up | 1.3 to 14.0 |
-| Jack nut, outside the wall | 0.5 to 14.5, **1.24 above the lid edge** |
-| Nutube, floating | 9.15 to 14.75 |
-| Jack pins, untrimmed | 18.5 |
+| Floor + insulation | 0 to 0.55 |
+| Free space under the board | 0.55 to 3.4 |
+| Board | 3.4 to 5.0 |
+| Jack body, pins up | 0.43 to 13.13 |
+| Jack nut, outside the wall, flat side up | 0.28 to 12.98, 0.28 below the lid edge |
+| Nutube, floating | 10.0 to 15.6 |
 | Inside of the closed lid | 20.75 |
 
-Below the tube there is 5 mm. The parts there are up to 1.2 mm high, so 3.8 mm is left for movement. Above it, 6 mm is free to the lid.
+Below the tube there is 5 mm. Above it, about 5.1 mm is free to the lid.
 
 ## Right wall
 
 | Item | Value |
 |---|---|
-| Jack centres | 9.75 either side of the middle, 7.5 high |
-| Wall holes | 12 mm for the M12 thread |
-| Bodies | 14 wide, 5.5 apart, outer edges 0.25 inside the flat part |
-| Nuts | 3.3 apart |
-| Plug bodies of 15 | 4.5 apart [E] |
-
-## DRC
-
-KiCad 11.0.0: **no courtyard overlaps**. The other 88 messages do not affect the fit: 64 are clearance, hole or mask errors inside single footprints, and 24 are silkscreen and text warnings.
+| Jack centres | 8.75 either side of the middle, 6.63 high |
+| Wall holes | 10 mm for the 3/8" thread |
+| Bodies | 15.75 wide, 1.75 apart |
 
 ## Biggest risks
 
-1. **The jack.** Another jack changes the board length, the wall holes and the lid cuts. The nut also ends 0.5 mm above the table, close to the bend between wall and floor [O]
-2. **Getting the board in.** With the jacks fitted, the USB-C end goes under the rim first, then the jack end comes down, with 0.3 mm to the jack bodies. The whole USB-C edge now goes 0.9 mm under the rim, not only the part at the socket [E, calculated]. Not tested. The USB-C face also sits about 0.8 mm behind the outside of the tin, so check that a plug latches fully
-3. **Noise.** Two boost converters and the USB chip share a small box with a high-impedance tube stage and a guitar input
+1. **The jack.** The nut holds only on the end of the thread and must sit with a flat side up. Test it on a real jack [O]
+2. **Getting the board in.** With the jacks fitted, the USB-C end goes under the rim first, then the jack end comes down. The whole USB-C edge goes 0.8 mm under the rim [E, calculated]. Not tested. Also check that a USB-C plug latches fully
+3. **Noise.** A boost converter and the USB chip share a small box with a high-impedance tube stage and a guitar input
 
-A 15 mm plug body just touches the table, because the holes are 7.5 mm up. Add rubber feet of 1 to 2 mm.
+A 15 mm plug body reaches 0.9 below the tin, so the tin needs feet.
 
-The tube is an envelope without real pads, and the side its wires leave from is assumed. The tin is not modelled.
+The tin is not modelled in the KiCad project, only drawn as an outline.

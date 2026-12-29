@@ -116,7 +116,7 @@ Chosen over the CH32V305RBT6 for its RAM. The CH32V305RBT6 (LCSC C5187529, 128 K
 | I2S3 WS / CK / SD / MCK | PA15 / PB3 / PB5 / PC7 | 50 / 55 / 57 / 38 |
 
 - The I2S mode register offers slave transmit, slave receive, master transmit or master receive, one role per port [S2]. **Plan on two ports:** I2S2 for one direction and I2S3 for the other, both slaves on the same LRCK and SCLK
-- None of the pins above clash with each other
+- None of the pins above clash with each other. The codec is clock master, so the MCK pins are not used and PC6 is CLK_EN
 - **The I2S clock is rated for 8 MHz at most, and 192 kHz with 32-bit slots needs 12.288 MHz** [S1, table 4-29]. The 96 kHz target needs 6.144 MHz, which is within the rating. The sheet is still wired so that SPI2, rated for 72 MHz, can take over, see `docs/usb.md`
 - Drawn in `hardware/usb.kicad_sch`. Pins, values, reasons and open points are in `docs/usb.md`
 - 16, 24 and 32-bit data lengths are supported [S2]
@@ -223,9 +223,9 @@ Not designed yet [O]:
 - 80.25 x 54.6 mm with the two arms beside the jacks, 61.7 mm to the cut behind the jacks. The USB-C edge is straight, without a tab [D]. Its corners have a radius of 11.45
 - Digital at the left end near USB-C, analog along the rest, headphone return kept away from the guitar input and the Nutube
 - One solid ground plane with careful placement is the starting point. Do not split it without a reason
-- The Nutube floats 5 mm above the board, with only analog parts on the top side below it. Its top is 10.6 mm above the board, which leaves 6 mm to the lid [E]. Its leads clear the jumper caps of JP2 by about 0.5 mm, see `docs/nutube.md` [E]
+- The Nutube floats 5 mm above the board, with only analog parts on the top side below it. Its top is 10.6 mm above the board, which leaves about 5.1 mm to the lid [E, calculated]. Its leads clear the jumper caps of JP2 by about 0.5 mm, see `docs/nutube.md` [E]
 
-Rough area needed: digital 600 to 800, analog 500 to 700, power 150 to 250 mm2, out of about 3,670 mm2 per side [E].
+The courtyards of all parts add up to about 1,075 mm2 without the tube, out of about 3,670 mm2 per side [E].
 
 ## 12. Open questions, most important first
 
@@ -251,7 +251,6 @@ Encoder, level pot, built-in drive mode, 3.5 mm headphone jack, battery (AAA or 
 - S5: TAC5212 datasheet, https://www.ti.com/lit/ds/symlink/tac5212.pdf
 - S6: RS product page for the Nutube 6P1
 - S7: Korg Nutube guide, https://www.korgnutube.com/en/guide
-- S8: HOOYA PJ-603 datasheet, PDF page 4, drawing, https://www.lcsc.com/datasheet/C309272.pdf
 - S9: https://www.ti.com/product/TAC5212
 - S10: TI application note SLAAEG6A, https://www.ti.com/lit/an/slaaeg6a/slaaeg6a.pdf
 - S11: TAD5212 datasheet, the DAC-only version of the same family, https://www.ti.com/lit/ds/symlink/tad5212.pdf. Confirm in the TAC5212 register map

@@ -8,6 +8,9 @@ _autosave-*
 *.kicad_pcb-bak
 *.kicad_sch-bak
 *.bak
+hardware/.history/
+hardware/.sch-tmp/
+hardware/.konnect/
 
 # Firmware
 build/
@@ -23,7 +26,4 @@ target/
 Thumbs.db
 desktop.ini
 .vscode/
-hardware/.history/
-hardware/.sch-tmp/*
-hardware/.konnect/*
 

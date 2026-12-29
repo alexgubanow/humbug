@@ -120,7 +120,7 @@ In `hardware/humbug.kicad_pcb`, optimized on 2026-12-28, all on the top side, no
 - Check with the real tube that the leads of pins 1 and 2 clear the jumper caps of JP2. JP2 now stands at x 161.75, which leaves about 0.5 mm on paper [E, calculated]. It cannot go more than about 0.1 mm further right, because its pads need 0.5 mm to the board edge behind the jacks
 - Measure on the prototype: noise, bias spread, the mute through Q2. With JP1 fitted, the input of U10 sits near 0 V, below its 0.5 V minimum [N2]
 - X5R capacitors in the signal path can add distortion at low frequencies and pick up vibration
-- The placement board still shows the old op-amps and switches
+- C38, CL10C103JA8NNNC: no stock at LCSC on 29 December 2026. A replacement must be C0G
 - TME fields are empty for parts where no number was found or checked
 
 ## Sources

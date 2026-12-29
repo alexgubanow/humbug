@@ -1868,7 +1868,7 @@
 				)
 			)
 		)
-		(property "TME" ""
+		(property "TME" "SMD0402-10K-1%"
 			(at 0 1.17 180)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -4581,7 +4581,7 @@
 				)
 			)
 		)
-		(property "TME" ""
+		(property "TME" "0402WGF4702TCE"
 			(at 0 1.17 180)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -7155,7 +7155,7 @@
 				)
 			)
 		)
-		(property "TME" ""
+		(property "TME" "0402WGF4702TCE"
 			(at 0 1.17 180)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -10406,7 +10406,7 @@
 				)
 			)
 		)
-		(property "TME" ""
+		(property "TME" "SMD0402-10K-1%"
 			(at 0 1.17 90)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -24477,7 +24477,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C7430358"
 			(at 0 4.92 180)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -24489,7 +24489,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "DS1021-1*2SF11-B"
 			(at 0 4.92 180)
 			(unlocked yes)
 			(layer "F.SilkS")

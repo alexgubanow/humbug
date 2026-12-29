@@ -88,7 +88,7 @@ The low limit of the MCU pin is about 1.0 V at 3.3 V supply, from the formula gi
 | NRJ6HM-1 | as in `docs/nutube.md` | |
 | TC33X-2-104E | same series as RV1, 3 is the clockwise end. Clockwise is louder | `docs/nutube.md` N5 |
 
-- Footprint of U15: KiCad's TQFN-16 with a 1.23 mm pad, drawn for Maxim package T1633-5. The amp has T1633-4 [H1]. The pad of T1633-5 and T1633-4C is 0.95 to 1.25 mm, the plain T1633-4 row was not readable [H5]. **Check it before the layout**
+- Footprint of U15: KiCad's TQFN-16 with a 1.23 mm pad, drawn for Maxim package T1633-5. The amp has T1633-4 [H1]. The pad of T1633-5 and T1633-4C is 0.95 to 1.25 mm, the plain T1633-4 row was not readable [H5]. **Check it before routing**
 
 ## Sourcing
 
@@ -96,6 +96,7 @@ The low limit of the MCU pin is about 1.0 V at 3.3 V supply, from the formula gi
 |---|---|---|
 | MAX97220AETE+T | C2682711 | 153 on 22 December 2026. Buy early |
 | DS1021-2*3SF11-B, TME ZL202-6G | C7430399 | 8360 on 28 December 2026. TME 101845 the same day. JP2 also needs two 2.54 mm jumper caps, not in the parts list |
+| DS1021-1*2SF11-B, for JP1 on the Nutube sheet | C7430358 | 19500 on 29 December 2026. Needs one jumper cap, not in the parts list |
 | TC33X-2-104E | C719186 | 6640 on 14 November 2026 |
 
 TME numbers are empty where none was found or checked.
